@@ -1,0 +1,10 @@
+[project]
+name        = "boardgame-dividers"
+version     = "0.1.0"
+description = "Program to generate PDF dividers for boardgames"
+readme      = "README.md"
+authors     = [
+  {name = "Jérôme Quelin", email = "jquelin@gmail.com"},
+]
+requires-python = ">=3.12"
+dependencies = []
