@@ -8,3 +8,14 @@ authors     = [
 ]
 requires-python = ">=3.12"
 dependencies = []
+
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["bg_dividers*"]
+
+[tool.setuptools.package-data]
+# include all JSON / image files recursively under bg_dividers/games/
+"bg_dividers.games" = ["**/*.json", "**/*.png", "**/*.jpg"]
