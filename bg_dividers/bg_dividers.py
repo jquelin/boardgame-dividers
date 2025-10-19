@@ -10,12 +10,14 @@
 # General Public License for more details.
 #
 
+import argparse
 import importlib
 import inspect
 import pkgutil
 
 from bg_dividers.base import Boardgame
 from bg_dividers import games
+
 
 def discover_boardgames():
     """Dynamically discover all subclasses of Boardgame in bg_dividers/games."""
@@ -26,27 +28,28 @@ def discover_boardgames():
         module = importlib.import_module(f"{games.__name__}.{package_name}.{package_name}")
         for _, obj in inspect.getmembers(module, inspect.isclass):
             if issubclass(obj, Boardgame) and obj is not Boardgame:
-                boardgames[obj.name] = obj
+                boardgames[obj.short_name] = obj
 
     return boardgames
 
 
 def main():
+
+    parser = argparse.ArgumentParser(
+        description="Generate printable dividers for boardgame components."
+    )
+    subparsers = parser.add_subparsers(dest="boardgame")
+
     boardgames = discover_boardgames()
+    for bgname, cls in boardgames.items():
+        subparser = subparsers.add_parser(
+            bgname,
+            help=f"Generate dividers for {bgname}",
+        )
 
-    print("Discovered boardgames:")
-    for name in sorted(boardgames.keys()):
-        print(f" - {name}")
-        print(boardgames[name])
-        bg = boardgames[name]()
-        import json
-        print(json.dumps(bg.get_divider_data(), indent=2))
-
-
-    # Example: generate PDF for one of them
-#    dominion = boardgames["Dominion"]()
-#    data = dominion.get_divider_data()
-#    print("Data:", data)
+    args = parser.parse_args()
+    bg = boardgames[args.boardgame](args)
+    bg.generate()
 
 
 if __name__ == "__main__":

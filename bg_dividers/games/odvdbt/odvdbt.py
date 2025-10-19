@@ -10,16 +10,14 @@
 # General Public License for more details.
 #
 
-import json
-from importlib import resources
-
 from bg_dividers.base import Boardgame
 
 class ODVDBT(Boardgame):
-    name = "Ordre de Veiel - Deck Building Tactique"
+    short_name = "odvdbt"
+    full_name = "Ordre de Veiel - Deck Building Tactique"
 
-    def get_divider_data(self):
-        # Safely read config.json located in the same package
-        with resources.files(__package__).joinpath("config.json").open("r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data
+    def generate(self):
+        data = self.get_divider_data()
+        print(f"Generating dividers for {self.full_name} with data: {data}")
+        # Implementation of the generation logic goes here
+
