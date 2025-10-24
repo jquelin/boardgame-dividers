@@ -10,15 +10,25 @@
 # General Public License for more details.
 #
 
-import json
 from importlib import resources
+import json
+from reportlab.graphics.shapes import Drawing, Rect, String
+from reportlab.lib import colors
+from reportlab.lib.units import mm
+from reportlab.pdfbase.pdfmetrics import getAscent, getDescent
 
 
 class Boardgame:
     def __init__(self, args):
-        self.args = args
+        self.args     = args
+        self.raw_data = self.get_data()
+        self.data     = self.raw_data["data"]
+        self.config   = self.raw_data["config"]
 
-    def get_divider_data(self) -> dict:
+        self.div_height = self.config["height"] * mm
+        self.div_width  = self.config["width"]  * mm
+
+    def get_data(self) -> dict:
         """
         Default implementation that loads config.json from the subclass's package.
 
@@ -42,3 +52,33 @@ class Boardgame:
 
     def generate(self):
         raise NotImplementedError("Subclasses must implement the generate method.")
+
+
+class Divider:
+    def __init__(self, title: str, width: float, height: float, top: float):
+        self.title  = title
+        self.width  = width
+        self.height = height
+        self.top    = top
+        self.background = "#FFFFFF"  # Default white background
+        self.foreground = "#000000"  # Default black foreground
+        self.font_name  = "Helvetica"  # Default font
+        self.font_size  = 14
+
+    def render(self) -> Drawing:
+        w = self.width
+        h = self.height
+        t = self.top
+        border = colors.black
+        d = Drawing(w, h+t)
+        d.add(Rect(0, 0, w, h, strokeColor=border, fillColor=self.background))
+        d.add(Rect(0, h, w, t, strokeColor=border, fillColor=self.background))
+
+        ascent  = getAscent(self.font_name)  * self.font_size / 1000.0
+        descent = getDescent(self.font_name) * self.font_size / 1000.0
+        text_height = ascent - descent
+        baseline_y = (h + t/2) - text_height / 2
+        d.add(String(w/2, baseline_y, self.title, fontName=self.font_name,
+                     fontSize=self.font_size,
+                     fillColor=self.foreground, textAnchor="middle"))
+        return d
