@@ -12,6 +12,7 @@
 
 from reportlab.pdfgen import canvas
 from reportlab.graphics import renderPDF
+from reportlab.graphics.shapes import Circle, Drawing, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -68,7 +69,11 @@ class ODVDBT(Boardgame):
         print("  - Heroes: ", end='')
         for expansion, name, colors in self.data["heroes"]:
             print('.', end='', flush=True)
-            div = Divider(title=name, width=width, height=height, top=top)
+            expansion = int(expansion)
+            colors    = colors.split('+')
+            div = HeroDivider(
+                title=name, width=width, height=height, top=top,
+                expansion=expansion, colors=colors)
             dividers.append(div)
         print()
 
@@ -76,14 +81,41 @@ class ODVDBT(Boardgame):
 
 
 
+class HeroDivider(Divider):
 
+    def __init__(self, title: str, width: float, height: float, top: float,
+                 expansion: int, colors: list[str]):
+        super().__init__(title, width, height, top)
+        self.expansion = expansion
+        self.colors    = colors
+        # for the hero color circles
+        self.radius    = 1.5 * mm
+        self.right     = 2.0 * mm
+        self.padding   = 1.5 * mm
+        self.stroke    = 0.5
 
-class ODVDBTDivider(Divider):
-    def __init__(self, title: str, width: float, height: float):
-        self.title  = title
-        self.width  = width
-        self.height = height
+    def render(self) -> Drawing:
+        d = super().render()
 
-    def render(self, canvas):
-        # Placeholder for rendering logic specific to ODVDBT
-        pass
+        pdf_colors = {
+            "rouge"    : colors.red,
+            "bleu"     : colors.blue,
+            "vert"     : colors.green,
+            "jaune"    : colors.yellow,
+            "violet"   : colors.purple,
+            "incolore" : colors.grey,
+        }
+        # add circles for each hero color
+        y = self.height + self.top / 2
+        x = self.width - self.right - self.radius
+        for color in reversed(self.colors):
+            circle = Circle(
+                x, y, self.radius,
+                fillColor=pdf_colors[color],
+                strokeColor=colors.black,
+                strokeWidth=self.stroke,
+            )
+            d.add(circle)
+            x -= self.radius * 2 + self.padding
+
+        return d
