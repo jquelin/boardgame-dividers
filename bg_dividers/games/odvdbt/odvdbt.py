@@ -30,7 +30,7 @@ class ODVDBT(Boardgame):
         filename = "out.pdf"
 
         margin_x = 10 * mm
-        margin_y = 10 * mm
+        margin_y = 15 * mm
 
         c = canvas.Canvas(filename, pagesize=A4)
         page_width, page_height = A4

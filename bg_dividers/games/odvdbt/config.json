@@ -5,10 +5,11 @@
         "top"         : 7,
         "orientation" : "landscape",
         "colors" : {
-            "bleu"        : "#2196F3",
             "black"       : "#000000",
             "grey_medium" : "#888888",
             "grey_light"  : "#DDDDDD",
+            "white"       : "#FFFFFF",
+            "bleu"        : "#2196F3",
             "incolore"    : "#9E9E9E",
             "jaune"       : "#FFEB3B",
             "rouge"       : "#F44336",
@@ -34,7 +35,7 @@
         "heroes": {
             "config": {
                 "bg_top": "grey_medium",
-                "bg_bottom": "grey_light",
+                "bg_bottom": "white",
                 "foreground": "black"
             },
             "list": [
