@@ -68,12 +68,16 @@ class ODVDBT(Boardgame):
         print("Creating dividers")
 
         print("  - Heroes: ", end='')
-        for expansion, name, colors in self.data["heroes"]:
+        config = self.data["heroes"]["config"]
+        for expansion, name, colors in self.data["heroes"]["list"]:
             print('.', end='', flush=True)
             expansion = int(expansion)
             colors    = [config_colors[c] for c in colors.split('+')]
             div = HeroDivider(
                 title=name, width=width, height=height, top=top,
+                bg_top=config_colors[config["bg_top"]],
+                bg_bottom=config_colors[config["bg_bottom"]],
+                foreground=config_colors[config["foreground"]],
                 expansion=expansion, colors=colors)
             dividers.append(div)
         print()
@@ -85,8 +89,10 @@ class ODVDBT(Boardgame):
 class HeroDivider(Divider):
 
     def __init__(self, title: str, width: float, height: float, top: float,
+                 bg_top: str, bg_bottom: str, foreground: str,
                  expansion: int, colors: list[str]):
-        super().__init__(title, width, height, top)
+        super().__init__(title, width, height, top,
+                         bg_top, bg_bottom, foreground)
         self.expansion = expansion
         self.colors    = colors
         # for the hero color circles

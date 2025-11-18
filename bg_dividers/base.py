@@ -56,13 +56,15 @@ class Boardgame:
 
 
 class Divider:
-    def __init__(self, title: str, width: float, height: float, top: float):
-        self.title  = title
-        self.width  = width
-        self.height = height
-        self.top    = top
-        self.background = "#888888"  # Default white background
-        self.foreground = "#000000"  # Default black foreground
+    def __init__(self, title: str, width: float, height: float, top: float,
+                 bg_top: str, bg_bottom: str, foreground: str):
+        self.title      = title
+        self.width      = width
+        self.height     = height
+        self.top        = top
+        self.bg_top     = bg_top or "#FFFFFF"
+        self.bg_bottom  = bg_bottom or "#FFFFFF"
+        self.foreground = foreground or "#000000"
         self.font_name  = "Helvetica"  # Default font
         self.font_size  = 14
 
@@ -74,8 +76,9 @@ class Divider:
 
         c.setLineWidth(1)
         # First draw the divider rectangles
-        c.setFillColor(self.background)
+        c.setFillColor(self.bg_bottom)
         c.rect(x, y, w, h, stroke=1, fill=1)
+        c.setFillColor(self.bg_top)
         c.rect(x, y + h, w, t, stroke=1, fill=1)
 
         # Now draw the title text centered vertically in the top area
