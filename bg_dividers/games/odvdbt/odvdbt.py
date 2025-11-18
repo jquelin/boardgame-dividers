@@ -12,10 +12,11 @@
 
 from reportlab.pdfgen import canvas
 from reportlab.graphics import renderPDF
-from reportlab.graphics.shapes import Circle, Drawing, Rect, String
+from reportlab.graphics.shapes import Circle, Drawing, Image
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 
 from bg_dividers.base import Boardgame, Divider
 
@@ -41,13 +42,12 @@ class ODVDBT(Boardgame):
         current_x = margin_x
         current_y = page_height - margin_y
         for divider in self.get_dividers():
-            d = divider.render()
-            renderPDF.draw(d, c, current_x, current_y - d.height)
+            divider.draw(c, current_x, current_y - divider.height)
 
             current_x += self.div_width
             if current_x + self.div_width > page_width - margin_x:
                 current_x = margin_x
-                current_y -= d.height
+                current_y -= divider.height
 
             if current_y - self.div_height < margin_y:
                 current_x = margin_x
@@ -95,42 +95,35 @@ class HeroDivider(Divider):
         self.padding   = 1.5 * mm
         self.stroke    = 0.5
 
-    def render(self) -> Drawing:
-        d = super().render()
-        d = self._add_hero_circles(d)
-        d = self._add_expansion_icon(d)
-        return d
+    def draw(self, c: canvas.Canvas, x: float, y: float):
+        super().draw(c, x, y)
+        self._draw_expansion_icon(c, x, y)
+        self._draw_hero_circles(c, x, y)
 
-
-    def _add_expansion_icon(self, d: Drawing) -> Drawing:
+    def _draw_expansion_icon(self, c: canvas.Canvas, x: float, y: float):
         path = __file__.rsplit('/', 1)[0] + f"/icons/exp{self.expansion}.png"
 
         reader = ImageReader(path)
         iw, ih = reader.getSize()  # (width, height) in pixels
-
-        scale = min((self.width-self.padding*2)/iw,
-                    (self.height-self.padding*2)/ih)
+        scale = (self.top - self.padding*2) / ih
         iw_scaled = iw * scale
         ih_scaled = ih * scale
 
-        x = (self.width - iw_scaled) / 2
-        y = (self.height - ih_scaled) / 2
-        img = Image(x, y, iw_scaled, ih_scaled, path)
-        d.add(img)
-        return d
+        # overlay image with transparency
+        x += self.padding
+        y += self.height +self.padding
+        c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
 
-    def _add_hero_circles(self, d: Drawing) -> Drawing:
+    def _draw_hero_circles(self, c: canvas.Canvas, x: float, y: float):
         # add circles for each hero color
-        y = self.height + self.top / 2
-        x = self.width - self.right - self.radius
+        y = y + self.height + self.top / 2
+        x = x + self.width - self.right - self.radius
+        c.setLineWidth(0.5)
+        c.setStrokeColor(colors.black)
         for color in reversed(self.colors):
-            circle = Circle(
-                x, y, self.radius,
-                fillColor=color,
-                strokeColor=colors.black,
-                strokeWidth=self.stroke,
-            )
-            d.add(circle)
+            c.setFillColor(color)
+            c.circle(x, y, self.radius,
+                     stroke=1, fill=1,
+                     )
             x -= self.radius * 2 + self.padding
 
-        return d

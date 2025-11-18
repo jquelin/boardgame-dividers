@@ -16,6 +16,7 @@ from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.pdfbase.pdfmetrics import getAscent, getDescent
+from reportlab.pdfgen import canvas
 
 
 class Boardgame:
@@ -60,25 +61,28 @@ class Divider:
         self.width  = width
         self.height = height
         self.top    = top
-        self.background = "#FFFFFF"  # Default white background
+        self.background = "#888888"  # Default white background
         self.foreground = "#000000"  # Default black foreground
         self.font_name  = "Helvetica"  # Default font
         self.font_size  = 14
 
-    def render(self) -> Drawing:
+    def draw(self, c: canvas.Canvas, x: float, y: float):
         w = self.width
         h = self.height
         t = self.top
         border = colors.black
-        d = Drawing(w, h+t)
-        d.add(Rect(0, 0, w, h, strokeColor=border, fillColor=self.background))
-        d.add(Rect(0, h, w, t, strokeColor=border, fillColor=self.background))
 
+        c.setLineWidth(1)
+        # First draw the divider rectangles
+        c.setFillColor(self.background)
+        c.rect(x, y, w, h, stroke=1, fill=1)
+        c.rect(x, y + h, w, t, stroke=1, fill=1)
+
+        # Now draw the title text centered vertically in the top area
         ascent  = getAscent(self.font_name)  * self.font_size / 1000.0
         descent = getDescent(self.font_name) * self.font_size / 1000.0
         text_height = ascent - descent
         baseline_y = (h + t/2) - text_height / 2
-        d.add(String(w/2, baseline_y, self.title, fontName=self.font_name,
-                     fontSize=self.font_size,
-                     fillColor=self.foreground, textAnchor="middle"))
-        return d
+        c.setFont(self.font_name, self.font_size)
+        c.setFillColor(self.foreground)
+        c.drawCentredString(x + w/2, y + baseline_y, self.title)
