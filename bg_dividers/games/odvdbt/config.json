@@ -3,7 +3,15 @@
         "height"      : 70,
         "width"       : 91,
         "top"         : 7,
-        "orientation" : "landscape"
+        "orientation" : "landscape",
+        "colors" : {
+            "bleu"      : "#2196F3",
+            "incolore"  : "#9E9E9E",
+            "jaune"     : "#FFEB3B",
+            "rouge"     : "#F44336",
+            "vert"      : "#4CAF50",
+            "violet"    : "#9C27B0"
+        }
     },
     "data": {
         "bulk" : [

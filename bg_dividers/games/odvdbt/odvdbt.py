@@ -63,6 +63,7 @@ class ODVDBT(Boardgame):
         height = self.config["height"] * mm
         top    = self.config["top"]    * mm
 
+        config_colors = self.config["colors"]
         dividers = []
         print("Creating dividers")
 
@@ -70,7 +71,7 @@ class ODVDBT(Boardgame):
         for expansion, name, colors in self.data["heroes"]:
             print('.', end='', flush=True)
             expansion = int(expansion)
-            colors    = colors.split('+')
+            colors    = [config_colors[c] for c in colors.split('+')]
             div = HeroDivider(
                 title=name, width=width, height=height, top=top,
                 expansion=expansion, colors=colors)
@@ -96,22 +97,36 @@ class HeroDivider(Divider):
 
     def render(self) -> Drawing:
         d = super().render()
+        d = self._add_hero_circles(d)
+        d = self._add_expansion_icon(d)
+        return d
 
-        pdf_colors = {
-            "rouge"    : colors.red,
-            "bleu"     : colors.blue,
-            "vert"     : colors.green,
-            "jaune"    : colors.yellow,
-            "violet"   : colors.purple,
-            "incolore" : colors.grey,
-        }
+
+    def _add_expansion_icon(self, d: Drawing) -> Drawing:
+        path = __file__.rsplit('/', 1)[0] + f"/icons/exp{self.expansion}.png"
+
+        reader = ImageReader(path)
+        iw, ih = reader.getSize()  # (width, height) in pixels
+
+        scale = min((self.width-self.padding*2)/iw,
+                    (self.height-self.padding*2)/ih)
+        iw_scaled = iw * scale
+        ih_scaled = ih * scale
+
+        x = (self.width - iw_scaled) / 2
+        y = (self.height - ih_scaled) / 2
+        img = Image(x, y, iw_scaled, ih_scaled, path)
+        d.add(img)
+        return d
+
+    def _add_hero_circles(self, d: Drawing) -> Drawing:
         # add circles for each hero color
         y = self.height + self.top / 2
         x = self.width - self.right - self.radius
         for color in reversed(self.colors):
             circle = Circle(
                 x, y, self.radius,
-                fillColor=pdf_colors[color],
+                fillColor=color,
                 strokeColor=colors.black,
                 strokeWidth=self.stroke,
             )
