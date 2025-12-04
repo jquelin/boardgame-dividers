@@ -60,7 +60,7 @@ class ODVDBT(Boardgame):
                 c.showPage()
         c.showPage()  # end current page
         c.save()      # write the PDF to disk
-        print(f"✅ PDF saved to {filename}")
+        log.info(f"✅ PDF saved to {filename}")
 
 
     def get_dividers(self) -> list:
@@ -131,10 +131,22 @@ class HeroDivider(Divider):
         self.padding   = 1.5 * mm
         self.stroke    = 0.5
 
+    # -- Public methods
+
     def draw(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the divider on the given canvas at the specified position.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
         super().draw(c, x, y)
 #        self._draw_expansion_icon(c, x, y)
-#        self._draw_hero_circles(c, x, y)
+        self._draw_hero_circles(c, x, y)
+
+
+    # -- Private methods
 
     def _draw_expansion_icon(self, c: canvas.Canvas, x: float, y: float):
         path = __file__.rsplit('/', 1)[0] + f"/icons/exp{self.expansion}.png"
@@ -151,15 +163,27 @@ class HeroDivider(Divider):
         c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
 
     def _draw_hero_circles(self, c: canvas.Canvas, x: float, y: float):
+        """Draw colored circles representing the hero colors at the top-right
+        of the divider.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
         # add circles for each hero color
-        y = y + self.height + self.top / 2
-        x = x + self.width - self.right - self.radius
-        c.setLineWidth(0.5)
+        config  = self.config
+        right   = float(config.get('heroes', 'circles', 'right')) * mm
+        radius  = float(config.get('heroes', 'circles', 'radius')) * mm
+        padding = float(config.get('heroes', 'circles', 'padding')) * mm
+        y       = y + self.height + self.top / 2
+        x       = x + self.width - right - radius
+        stroke  = float(config.get('heroes', 'circles', 'stroke')) * mm
+        c.setLineWidth(stroke)
         c.setStrokeColor(colors.black)
         for color in reversed(self.colors):
+            color = config.as_color(color)
             c.setFillColor(color)
-            c.circle(x, y, self.radius,
-                     stroke=1, fill=1,
-                     )
-            x -= self.radius * 2 + self.padding
+            c.circle(x, y, radius, stroke=1, fill=1)
+            x -= radius * 2 + padding
 
