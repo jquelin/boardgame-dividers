@@ -14,19 +14,36 @@ import configparser
 from pathlib import Path
 from importlib import resources
 
+from bg_dividers.logger import log
+
 class Config:
     def __init__(self, file: Path):
+        log.info('Loading configuration')
+        log.debug(f'Game configuration file: {file}')
+
+        # Locate default configuration
         module_name = self.__module__.rsplit('.', 1)[0]
         default = Path(resources.files(module_name).joinpath('default.ini'))
+        log.debug(f'Default configuration file: {default}')
+
+        # Read configuration
+        log.debug('Reading configuration files')
         config = configparser.ConfigParser()
         config.read([default, file])
-        print(config['layout']['orientation'])
         self.config = config
 
         # read dimensions
-        self.width  = int(config['dimensions']['width'])
-        self.height = int(config['dimensions']['height'])
-        self.top    = int(config['dimensions']['top'])
+        dimensions = config['dimensions']
+        for key in ['width', 'height', 'top']:
+            val = dimensions.getint(key)
+            setattr(self, key, val)
+            log.debug(f'Dimension: {key}={val}')
 
         # read layout
-        self.orientation = config['layout']['orientation']
+        layout = config['layout']
+        self.orientation = layout['orientation']
+        log.debug(f'Layout: orientation={self.orientation}')
+        for key in ['margin_x', 'margin_y']:
+            val = layout.getint(key)
+            setattr(self, key, val)
+            log.debug(f'Layout: {key}={val}')
