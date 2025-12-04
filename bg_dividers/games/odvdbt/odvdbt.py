@@ -188,18 +188,18 @@ class HeroDivider(Divider):
             y: the bottom-left y coordinate of the divider
         """
         # add circles for each hero color
-        config  = self.config
-        right   = float(config.get('heroes', 'circles', 'right')) * mm
-        radius  = float(config.get('heroes', 'circles', 'radius')) * mm
-        padding = float(config.get('heroes', 'circles', 'padding')) * mm
-        y       = y + self.height + self.top / 2
-        x       = x + self.width - right - radius
-        stroke  = float(config.get('heroes', 'circles', 'stroke')) * mm
+        config    = self.config
+        padding_x = float(config.get('heroes', 'circles', 'padding_x')) * mm
+        padding_y = float(config.get('heroes', 'circles', 'padding_y')) * mm
+        radius    = float(config.get('heroes', 'circles', 'radius')) * mm
+        stroke    = float(config.get('heroes', 'circles', 'stroke')) * mm
+        y         = y + self.height + self.top / 2
+        x         = x + self.width - padding_x - radius
         c.setLineWidth(stroke)
         c.setStrokeColor(colors.black)
         for color in reversed(self.colors):
             color = config.as_color(color)
             c.setFillColor(color)
             c.circle(x, y, radius, stroke=1, fill=1)
-            x -= radius * 2 + padding
+            x -= radius * 2 + padding_y
 
