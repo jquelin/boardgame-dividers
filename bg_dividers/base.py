@@ -12,80 +12,85 @@
 
 from importlib import resources
 import json
+from pathlib import Path
 from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.units import mm
 from reportlab.pdfbase.pdfmetrics import getAscent, getDescent
 from reportlab.pdfgen import canvas
 
+from bg_dividers.config import Config
+from bg_dividers.logger import log
 
 class Boardgame:
+    """Base class for all boardgames."""
+
     def __init__(self, args):
+        log.info(f'Initializing boardgame base class: {self.short_name}')
         self.args     = args
-        self.raw_data = self.get_data()
-        self.data     = self.raw_data["data"]
-        self.config   = self.raw_data["config"]
+        # reading configuration
+        config_file = self.get_path('config.ini')
+        self.config = Config(config_file)
 
-        self.div_height = self.config["height"] * mm
-        self.div_width  = self.config["width"]  * mm
 
-    def get_data(self) -> dict:
-        """
-        Default implementation that loads config.json from the subclass's package.
+    # -- Public methods
 
+    def get_path(self, filename: str) -> Path:
+        """Given a filename, return a Path object pointing to it inside the
+        boardgame directory
+
+        Args:
+            filename: the name of the filename to find
         Returns:
-            dict: The loaded configuration data.
+            a Path object with the full path to the file
         """
         # Figure out the subclass’s package name, e.g. "bg_dividers.games.dominion"
         module_name = self.__module__.rsplit('.', 1)[0]
-
-        # Locate and open config.json within that package
-        try:
-            with resources.files(module_name).joinpath("config.json").open("r", encoding="utf-8") as f:
-                data = json.load(f)
-        except FileNotFoundError:
-            raise FileNotFoundError(
-                f"No config.json found for {self.__class__.__name__} in {module_name}"
-            )
-
-        return data
+        # Locate the filename within that package.
+        return Path(resources.files(module_name).joinpath(filename))
 
 
     def generate(self):
+        """Generate the dividers for this boardgame."""
         raise NotImplementedError("Subclasses must implement the generate method.")
 
 
 class Divider:
-    def __init__(self, title: str, width: float, height: float, top: float,
-                 bg_top: str, bg_bottom: str, foreground: str):
-        self.title      = title
-        self.width      = width
-        self.height     = height
-        self.top        = top
-        self.bg_top     = bg_top or "#FFFFFF"
-        self.bg_bottom  = bg_bottom or "#FFFFFF"
-        self.foreground = foreground or "#000000"
-        self.font_name  = "Helvetica"  # Default font
-        self.font_size  = 14
+    def __init__(self, title, config):
+        self.title  = title
+        self.config = config
+
+    def __getattr__(self, name: str):
+        return getattr(self.config, name)
 
     def draw(self, c: canvas.Canvas, x: float, y: float):
-        w = self.width
-        h = self.height
-        t = self.top
+        config = self.config
+        w = config.width
+        h = config.height
+        t = config.top
+
         border = colors.black
 
         c.setLineWidth(1)
         # First draw the divider rectangles
-        c.setFillColor(self.bg_bottom)
+        bg_bottom = config.get(self.section, 'colors', 'bg_bottom')
+        bg_bottom = config.as_color(bg_bottom)
+        c.setFillColor(bg_bottom)
         c.rect(x, y, w, h, stroke=1, fill=1)
-        c.setFillColor(self.bg_top)
+        bg_top = config.get(self.section, 'colors', 'bg_top')
+        bg_top = config.as_color(bg_top)
+        c.setFillColor(bg_top)
         c.rect(x, y + h, w, t, stroke=1, fill=1)
 
         # Now draw the title text centered vertically in the top area
-        ascent  = getAscent(self.font_name)  * self.font_size / 1000.0
-        descent = getDescent(self.font_name) * self.font_size / 1000.0
+        font_name = "Helvetica"
+        font_size = 14
+        ascent  = getAscent(font_name)  * font_size / 1000.0
+        descent = getDescent(font_name) * font_size / 1000.0
         text_height = ascent - descent
         baseline_y = (h + t/2) - text_height / 2
-        c.setFont(self.font_name, self.font_size)
-        c.setFillColor(self.foreground)
+        c.setFont(font_name, font_size)
+        foreground = config.get(self.section, 'colors', 'foreground')
+        foreground = config.as_color(foreground)
+        c.setFillColor(foreground)
         c.drawCentredString(x + w/2, y + baseline_y, self.title)

@@ -15,12 +15,15 @@ import importlib
 import inspect
 import pkgutil
 
-from bg_dividers.base import Boardgame
 from bg_dividers import games
+from bg_dividers.base import Boardgame
+from bg_dividers.logger import log
 
 
 def discover_boardgames():
     """Dynamically discover all subclasses of Boardgame in bg_dividers/games."""
+
+    log.info('Discovering supported boardgames')
     boardgames = {}
 
     # Iterate through all modules in the bg_dividers.games package
@@ -28,12 +31,14 @@ def discover_boardgames():
         module = importlib.import_module(f"{games.__name__}.{package_name}.{package_name}")
         for _, obj in inspect.getmembers(module, inspect.isclass):
             if issubclass(obj, Boardgame) and obj is not Boardgame:
+                log.debug(f"Discovered boardgame: {obj.short_name}")
                 boardgames[obj.short_name] = obj
 
     return boardgames
 
 
 def main():
+    """Main entry point for the boardgame dividers generator."""
 
     parser = argparse.ArgumentParser(
         description="Generate printable dividers for boardgame components."
@@ -47,6 +52,7 @@ def main():
             help=f"Generate dividers for {bgname}",
         )
 
+    log.info('Parsing command-line arguments')
     args = parser.parse_args()
     bg = boardgames[args.boardgame](args)
     bg.generate()

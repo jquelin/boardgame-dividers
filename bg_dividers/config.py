@@ -13,6 +13,8 @@
 import configparser
 from pathlib import Path
 from importlib import resources
+from reportlab.lib import colors
+from reportlab.lib.units import mm
 
 from bg_dividers.logger import log
 
@@ -32,18 +34,69 @@ class Config:
         config.read([default, file])
         self.config = config
 
-        # read dimensions
-        dimensions = config['dimensions']
-        for key in ['width', 'height', 'top']:
-            val = dimensions.getint(key)
-            setattr(self, key, val)
-            log.debug(f'Dimension: {key}={val}')
+        # Extract important information
+        self._parse_dimensions()
+        self._parse_layout()
 
-        # read layout
-        layout = config['layout']
+    # -- Private methods
+
+    def _extract_dimension(self, config, key: str):
+        """Extract a dimension from configuration. It is stored both in
+        millimeters and in points.
+
+        Args:
+            config: the configuration section
+            key:    the dimension key
+        """
+        # read value in millimeters, and convert
+        value_mm = config.getint(key)
+        value    = value_mm * mm
+        setattr(self, f'{key}_mm', value_mm)
+        setattr(self, key, value)
+        log.debug(f'Dimension: {key}={value_mm} ({value})')
+
+
+    def _parse_dimensions(self):
+        """Read dimensions from configuration."""
+        dimensions = self.config['dimensions']
+        for key in ['width', 'height', 'top']:
+            self._extract_dimension(dimensions, key)
+
+    def _parse_layout(self):
+        """Read layout from configuration."""
+        layout = self.config['layout']
         self.orientation = layout['orientation']
         log.debug(f'Layout: orientation={self.orientation}')
         for key in ['margin_x', 'margin_y']:
-            val = layout.getint(key)
-            setattr(self, key, val)
-            log.debug(f'Layout: {key}={val}')
+            self._extract_dimension(layout, key)
+
+    def as_color(self, color):
+        """Convert a color name or hex code to a ReportLab color.
+
+        Args:
+            color: the color name or hex
+        Returns:
+            the ReportLab color object
+        """
+
+        if color[0] != '#':
+            color = self.config['colors'][color]
+        return colors.HexColor(color)
+
+
+    def get(self, section: str, subsection: str, key: str) -> str:
+        """Get a configuration value.
+
+        Args:
+            section: the configuration section
+            subsection: the configuration subsection
+            key:     the configuration key
+        Returns:
+            the configuration value as a string
+        """
+        try:
+            where = f'{section}.{subsection}'
+            return self.config[where][key]
+        except KeyError:
+            where = f'default.{subsection}'
+            return self.config[where][key]

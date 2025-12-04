@@ -10,6 +10,8 @@
 # General Public License for more details.
 #
 
+import csv
+from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.graphics import renderPDF
 from reportlab.graphics.shapes import Circle, Drawing, Image
@@ -19,37 +21,40 @@ from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 
 from bg_dividers.base import Boardgame, Divider
+from bg_dividers.logger import log
 
 class ODVDBT(Boardgame):
     short_name = "odvdbt"
     full_name = "Ordre de Veiel - Deck Building Tactique"
 
     def generate(self):
-        print(f"Generating dividers for: {self.full_name}\n")
+        log.info(f"Generating dividers for: {self.full_name}")
 
         filename = "out.pdf"
 
-        margin_x = 10 * mm
-        margin_y = 15 * mm
+        config = self.config
+        margin_x = config.margin_x
+        margin_y = config.margin_y
 
         c = canvas.Canvas(filename, pagesize=A4)
         page_width, page_height = A4
 
-        nb_rows = int((page_height - 2*margin_y) / self.div_height)
-        nb_cols = int((page_width  - 2*margin_x) / self.div_width)
-        print(f"Fitting {nb_cols} x {nb_rows} dividers per page")
+        config = self.config
+        nb_rows = int((page_height - 2*margin_y) / config.height)
+        nb_cols = int((page_width  - 2*margin_x) / config.width)
+        log.debug(f"Fitting {nb_cols} x {nb_rows} dividers per page")
 
         current_x = margin_x
         current_y = page_height - margin_y
         for divider in self.get_dividers():
             divider.draw(c, current_x, current_y - divider.height)
 
-            current_x += self.div_width
-            if current_x + self.div_width > page_width - margin_x:
+            current_x += divider.width
+            if current_x + divider.width > page_width - margin_x:
                 current_x = margin_x
                 current_y -= divider.height
 
-            if current_y - self.div_height < margin_y:
+            if current_y - divider.height < margin_y:
                 current_x = margin_x
                 current_y = page_height - margin_y
                 c.showPage()
@@ -58,17 +63,30 @@ class ODVDBT(Boardgame):
         print(f"✅ PDF saved to {filename}")
 
 
-    def get_dividers(self):
-        width  = self.config["width"]  * mm
-        height = self.config["height"] * mm
-        top    = self.config["top"]    * mm
-
-        config_colors = self.config["colors"]
+    def get_dividers(self) -> list:
+        log.info("Loading dividers list")
         dividers = []
-        print("Creating dividers")
+        heroes = self._get_dividers_heroes()
+        return heroes
 
-        print("  - Heroes: ", end='')
-        config = self.data["heroes"]["config"]
+
+    # -- Private methods
+
+    def _get_dividers_heroes(self) -> list:
+        log.info("Loading heroes dividers")
+        config = self.config
+
+        heroes_csv = self.get_path('heroes.csv')
+        dividers = []
+
+        with open(heroes_csv) as csvfile:
+            reader = csv.reader(csvfile)
+            next(reader)
+            for row in reader:
+                divider = HeroDivider(config, row)
+                dividers.append(divider)
+        return dividers
+
         for expansion, name, colors in self.data["heroes"]["list"]:
             print('.', end='', flush=True)
             expansion = int(expansion)
@@ -84,11 +102,23 @@ class ODVDBT(Boardgame):
 
         return dividers
 
+    def _get_dividers_colorized_with_icons(self):
+        csv_file = Path(__file__).parent / 'colorized.csv'
+        print(csv_file)
+
 
 
 class HeroDivider(Divider):
+    def __init__(self, config, row: list[str]):
+        super().__init__(row[1], config)
+        self.section   = 'heroes'
+        self.expansion = int(row[0])
+        self.name      = row[1]
+        self.colors    = [c.strip() for c in row[2].split('+')]
+        log.debug(f"Creating HeroDivider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
 
-    def __init__(self, title: str, width: float, height: float, top: float,
+
+    def f__init__(self, title: str, width: float, height: float, top: float,
                  bg_top: str, bg_bottom: str, foreground: str,
                  expansion: int, colors: list[str]):
         super().__init__(title, width, height, top,
@@ -103,8 +133,8 @@ class HeroDivider(Divider):
 
     def draw(self, c: canvas.Canvas, x: float, y: float):
         super().draw(c, x, y)
-        self._draw_expansion_icon(c, x, y)
-        self._draw_hero_circles(c, x, y)
+#        self._draw_expansion_icon(c, x, y)
+#        self._draw_hero_circles(c, x, y)
 
     def _draw_expansion_icon(self, c: canvas.Canvas, x: float, y: float):
         path = __file__.rsplit('/', 1)[0] + f"/icons/exp{self.expansion}.png"
