@@ -23,6 +23,9 @@ class Config:
         log.info('Loading configuration')
         log.debug(f'Game configuration file: {file}')
 
+        # store board game base directory
+        self.directory = file.parent
+
         # Locate default configuration
         module_name = self.__module__.rsplit('.', 1)[0]
         default = Path(resources.files(module_name).joinpath('default.ini'))
@@ -69,6 +72,8 @@ class Config:
         log.debug(f'Layout: orientation={self.orientation}')
         for key in ['margin_x', 'margin_y']:
             self._extract_dimension(layout, key)
+
+    # -- Public methods
 
     def as_color(self, color):
         """Convert a color name or hex code to a ReportLab color.

@@ -142,25 +142,41 @@ class HeroDivider(Divider):
             y: the bottom-left y coordinate of the divider
         """
         super().draw(c, x, y)
-#        self._draw_expansion_icon(c, x, y)
+        self._draw_expansion_icon(c, x, y)
         self._draw_hero_circles(c, x, y)
 
 
     # -- Private methods
 
     def _draw_expansion_icon(self, c: canvas.Canvas, x: float, y: float):
-        path = __file__.rsplit('/', 1)[0] + f"/icons/exp{self.expansion}.png"
+        """Draw the expansion icon at the top-left of the divider.
 
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
+        config    = self.config
+
+        # load image and get its size
+        directory = config.directory
+        icondir   = directory / "icons"
+        path      = icondir / f"exp{self.expansion}.png"
         reader = ImageReader(path)
         iw, ih = reader.getSize()  # (width, height) in pixels
-        scale = (self.top - self.padding*2) / ih
+
+        # compute scaled size
+        padding_x = float(config.get('heroes', 'expansion', 'padding_x')) * mm
+        padding_y = float(config.get('heroes', 'expansion', 'padding_y')) * mm
+        scale = (self.top - padding_y*2) / ih
         iw_scaled = iw * scale
         ih_scaled = ih * scale
 
         # overlay image with transparency
-        x += self.padding
-        y += self.height +self.padding
+        x += padding_x
+        y += self.height + padding_y
         c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
+
 
     def _draw_hero_circles(self, c: canvas.Canvas, x: float, y: float):
         """Draw colored circles representing the hero colors at the top-right
