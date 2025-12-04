@@ -20,5 +20,5 @@ build-backend = "setuptools.build_meta"
 include = ["bg_dividers*"]
 
 [tool.setuptools.package-data]
-# include all JSON / image files recursively under bg_dividers/games/
-"bg_dividers.games" = ["**/*.json", "**/*.png", "**/*.jpg"]
+# include all ini / image files recursively under bg_dividers/games/
+"bg_dividers.games" = ["**/*.ini", "**/*.png", "**/*.jpg"]
