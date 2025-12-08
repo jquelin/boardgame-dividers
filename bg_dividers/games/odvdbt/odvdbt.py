@@ -75,6 +75,7 @@ class ODVDBT(Boardgame):
         dividers.extend(self._load_csv('heroes.csv', HeroDivider))
         dividers.extend(self._load_csv('iconized.csv', IconizedDivider))
         dividers.extend(self._load_csv('colorized.csv', ColorizedDivider))
+        dividers.extend(self._load_csv('bosses.csv', BossDivider))
         return dividers
 
 
@@ -105,26 +106,13 @@ class ODVDBT(Boardgame):
         return dividers
 
 
-class ColorizedDivider(Divider):
-    def __init__(self, config, row: list[str]):
-        super().__init__(row[2], config)
-        self.section    = 'colorized'
-        self.bg_top     = row[0]
-        self.foreground = row[1]
-        log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
+class ExpansionDivider(Divider):
+    """A divider with the expansion icon at the top-left.
 
-
-class HeroDivider(Divider):
-    def __init__(self, config, row: list[str]):
-        super().__init__(row[1], config)
-        self.section   = 'heroes'
-        self.expansion = int(row[0])
-        self.name      = row[1]
-        self.colors    = [c.strip() for c in row[2].split('+')]
-        log.debug(f"Creating hero divider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
-
-
-    # -- Public methods
+    The following attributes need to be set by subclasses:
+        - section:   the configuration section
+        - expansion: the expansion number
+    """
 
     def draw(self, c: canvas.Canvas, x: float, y: float):
         """Draw the divider on the given canvas at the specified position.
@@ -136,8 +124,6 @@ class HeroDivider(Divider):
         """
         super().draw(c, x, y)
         self._draw_expansion_icon(c, x, y)
-        self._draw_hero_circles(c, x, y)
-
 
     # -- Private methods
 
@@ -159,8 +145,8 @@ class HeroDivider(Divider):
         iw, ih = reader.getSize()  # (width, height) in pixels
 
         # compute scaled size
-        padding_x = float(config.get('heroes', 'expansion', 'padding_x')) * mm
-        padding_y = float(config.get('heroes', 'expansion', 'padding_y')) * mm
+        padding_x = float(config.get(self.section, 'expansion', 'padding_x')) * mm
+        padding_y = float(config.get(self.section, 'expansion', 'padding_y')) * mm
         scale = (self.top - padding_y*2) / ih
         iw_scaled = iw * scale
         ih_scaled = ih * scale
@@ -169,6 +155,51 @@ class HeroDivider(Divider):
         x += padding_x
         y += self.height + padding_y
         c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
+
+
+class BossDivider(ExpansionDivider):
+    def __init__(self, config, row: list[str]):
+        super().__init__(row[1], config)
+        self.section   = 'bosses'
+        self.expansion = row[0]
+        log.debug(f"Creating boss divider: {self.title} (expansion {self.expansion})")
+
+
+class ColorizedDivider(Divider):
+    def __init__(self, config, row: list[str]):
+        super().__init__(row[2], config)
+        self.section    = 'colorized'
+        self.bg_top     = row[0]
+        self.foreground = row[1]
+        log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
+
+
+
+class HeroDivider(ExpansionDivider):
+    def __init__(self, config, row: list[str]):
+        super().__init__(row[1], config)
+        self.section   = 'heroes'
+        self.expansion = int(row[0])
+        self.name      = row[1]
+        self.colors    = [c.strip() for c in row[2].split('+')]
+        log.debug(f"Creating hero divider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
+
+
+    # -- Public methods
+
+    def draw(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the divider on the given canvas at the specified position.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
+        super().draw(c, x, y)
+        self._draw_hero_circles(c, x, y)
+
+
+    # -- Private methods
 
 
     def _draw_hero_circles(self, c: canvas.Canvas, x: float, y: float):
