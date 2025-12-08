@@ -47,12 +47,13 @@ class ODVDBT(Boardgame):
         current_x = margin_x
         current_y = page_height - margin_y
         for divider in self.get_dividers():
-            divider.draw(c, current_x, current_y - divider.height)
+            bottom_y = current_y - divider.height - divider.top
+            divider.draw(c, current_x, bottom_y)
 
             current_x += divider.width
             if current_x + divider.width > page_width - margin_x:
                 current_x = margin_x
-                current_y -= divider.height
+                current_y -= divider.height + divider.top
 
             if current_y - divider.height < margin_y:
                 current_x = margin_x
