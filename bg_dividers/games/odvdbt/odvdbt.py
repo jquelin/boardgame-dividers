@@ -89,7 +89,7 @@ class ODVDBT(Boardgame):
             a list of Divider instances
         """
 
-        log.info("Loading dividers from {filename}")
+        log.info(f"Loading dividers from {filename}")
 
         config   = self.config
         csv_path = self.get_path(filename)
