@@ -130,19 +130,6 @@ class HeroDivider(Divider):
         log.debug(f"Creating HeroDivider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
 
 
-    def f__init__(self, title: str, width: float, height: float, top: float,
-                 bg_top: str, bg_bottom: str, foreground: str,
-                 expansion: int, colors: list[str]):
-        super().__init__(title, width, height, top,
-                         bg_top, bg_bottom, foreground)
-        self.expansion = expansion
-        self.colors    = colors
-        # for the hero color circles
-        self.radius    = 1.5 * mm
-        self.right     = 2.0 * mm
-        self.padding   = 1.5 * mm
-        self.stroke    = 0.5
-
     # -- Public methods
 
     def draw(self, c: canvas.Canvas, x: float, y: float):
