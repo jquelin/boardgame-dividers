@@ -63,44 +63,42 @@ class ODVDBT(Boardgame):
         log.info(f"✅ PDF saved to {filename}")
 
 
-    def get_dividers(self) -> list:
+    def get_dividers(self) -> list[Divider]:
+        """Load the list of dividers for this boardgame.
+
+        Returns:
+            a list of Divider instances
+        """
         log.info("Loading dividers list")
         dividers = []
-        dividers.extend(self._get_dividers_heroes())
-        dividers.extend(self._get_dividers_iconized())
+        dividers.extend(self._load_csv('heroes.csv', HeroDivider))
+        dividers.extend(self._load_csv('iconized.csv', IconizedDivider))
         return dividers
 
 
     # -- Private methods
 
-    def _get_dividers_heroes(self) -> list:
-        log.info("Loading heroes dividers")
-        config = self.config
+    def _load_csv(self, filename: str, cls) -> list[Divider]:
+        """Load dividers from a CSV file.
 
-        heroes_csv = self.get_path('heroes.csv')
+        Args:
+            filename: the name of the CSV file
+            cls:      the Divider subclass to instantiate
+        Returns:
+            a list of Divider instances
+        """
+
+        log.info("Loading dividers from {filename}")
+
+        config   = self.config
+        csv_path = self.get_path(filename)
+
         dividers = []
-
-        with open(heroes_csv) as csvfile:
-            reader = csv.reader(csvfile)
-            next(reader)
-            for row in reader:
-                divider = HeroDivider(config, row)
-                dividers.append(divider)
-        return dividers
-
-
-    def _get_dividers_iconized(self) -> list:
-        log.info("Loading iconized dividers")
-        config = self.config
-
-        csv_path = self.get_path('iconized.csv')
-        dividers = []
-
         with open(csv_path) as csvfile:
             reader = csv.reader(csvfile)
             next(reader)
             for row in reader:
-                divider = IconizedDivider(config, row)
+                divider = cls(config, row)
                 dividers.append(divider)
         return dividers
 
