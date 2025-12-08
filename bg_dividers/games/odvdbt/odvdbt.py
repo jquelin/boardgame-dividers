@@ -74,6 +74,7 @@ class ODVDBT(Boardgame):
         dividers = []
         dividers.extend(self._load_csv('heroes.csv', HeroDivider))
         dividers.extend(self._load_csv('iconized.csv', IconizedDivider))
+        dividers.extend(self._load_csv('colorized.csv', ColorizedDivider))
         return dividers
 
 
@@ -104,6 +105,14 @@ class ODVDBT(Boardgame):
         return dividers
 
 
+class ColorizedDivider(Divider):
+    def __init__(self, config, row: list[str]):
+        super().__init__(row[2], config)
+        self.section    = 'colorized'
+        self.bg_top     = row[0]
+        self.foreground = row[1]
+        log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
+
 
 class HeroDivider(Divider):
     def __init__(self, config, row: list[str]):
@@ -112,7 +121,7 @@ class HeroDivider(Divider):
         self.expansion = int(row[0])
         self.name      = row[1]
         self.colors    = [c.strip() for c in row[2].split('+')]
-        log.debug(f"Creating HeroDivider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
+        log.debug(f"Creating hero divider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
 
 
     # -- Public methods
@@ -193,7 +202,7 @@ class IconizedDivider(Divider):
         self.section   = 'iconized'
         self.icon      = row[0]
         self.bg_top    = row[1]
-        log.debug(f"Creating IconizedDivider: {self.title} ({self.icon}, {self.bg_top})")
+        log.debug(f"Creating iconized divider: {self.title} ({self.icon}, {self.bg_top})")
 
     # -- Public methods
 

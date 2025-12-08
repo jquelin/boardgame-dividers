@@ -91,7 +91,8 @@ class Divider:
         text_height = ascent - descent
         baseline_y = (h + t/2) - text_height / 2
         c.setFont(font_name, font_size)
-        foreground = config.get(self.section, 'colors', 'foreground')
+        foreground = getattr(self, 'foreground',
+                             config.get(self.section, 'colors', 'foreground'))
         foreground = config.as_color(foreground)
         c.setFillColor(foreground)
         c.drawCentredString(x + w/2, y + baseline_y, self.title)
