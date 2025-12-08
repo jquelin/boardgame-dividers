@@ -77,7 +77,8 @@ class Divider:
         bg_bottom = config.as_color(bg_bottom)
         c.setFillColor(bg_bottom)
         c.rect(x, y, w, h, stroke=1, fill=1)
-        bg_top = config.get(self.section, 'colors', 'bg_top')
+        bg_top = getattr(self, 'bg_top',
+                         config.get(self.section, 'colors', 'bg_top'))
         bg_top = config.as_color(bg_top)
         c.setFillColor(bg_top)
         c.rect(x, y + h, w, t, stroke=1, fill=1)

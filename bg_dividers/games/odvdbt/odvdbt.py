@@ -66,8 +66,9 @@ class ODVDBT(Boardgame):
     def get_dividers(self) -> list:
         log.info("Loading dividers list")
         dividers = []
-        heroes = self._get_dividers_heroes()
-        return heroes
+        dividers.extend(self._get_dividers_heroes())
+        dividers.extend(self._get_dividers_iconized())
+        return dividers
 
 
     # -- Private methods
@@ -102,9 +103,20 @@ class ODVDBT(Boardgame):
 
         return dividers
 
-    def _get_dividers_colorized_with_icons(self):
-        csv_file = Path(__file__).parent / 'colorized.csv'
-        print(csv_file)
+    def _get_dividers_iconized(self) -> list:
+        log.info("Loading iconized dividers")
+        config = self.config
+
+        csv_path = self.get_path('iconized.csv')
+        dividers = []
+
+        with open(csv_path) as csvfile:
+            reader = csv.reader(csvfile)
+            next(reader)
+            for row in reader:
+                divider = IconizedDivider(config, row)
+                dividers.append(divider)
+        return dividers
 
 
 
@@ -202,4 +214,59 @@ class HeroDivider(Divider):
             c.setFillColor(color)
             c.circle(x, y, radius, stroke=1, fill=1)
             x -= radius * 2 + padding_y
+
+class IconizedDivider(Divider):
+    def __init__(self, config, row: list[str]):
+        super().__init__(row[2], config)
+        self.section   = 'iconized'
+        self.icon      = row[0]
+        self.bg_top    = row[1]
+        log.debug(f"Creating IconizedDivider: {self.title} ({self.icon}, {self.bg_top})")
+
+    # -- Public methods
+
+    def draw(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the divider on the given canvas at the specified position.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
+        super().draw(c, x, y)
+        self._draw_icon(c, x, y)
+
+
+    # -- Private methods
+    #
+    def _draw_icon(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the icon at the top-left of the divider.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
+        config    = self.config
+
+        # load image and get its size
+        directory = config.directory
+        icondir   = directory / "icons"
+        path      = icondir / f"{self.icon}.png"
+        reader = ImageReader(path)
+        iw, ih = reader.getSize()  # (width, height) in pixels
+
+        # compute scaled size
+        padding_x = float(config.get('iconized', 'icon', 'padding_x')) * mm
+        padding_y = float(config.get('iconized', 'icon', 'padding_y')) * mm
+        scale = (self.top - padding_y*2) / ih
+        iw_scaled = iw * scale
+        ih_scaled = ih * scale
+
+        # overlay image with transparency
+        left_x  = x + padding_x
+        right_x = x + self.width - padding_x - iw_scaled
+        y += self.height + padding_y
+        c.drawImage(path, left_x, y, width=iw_scaled, height=ih_scaled, mask="auto")
+        c.drawImage(path, right_x, y, width=iw_scaled, height=ih_scaled, mask="auto")
 
