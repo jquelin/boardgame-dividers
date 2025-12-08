@@ -88,20 +88,6 @@ class ODVDBT(Boardgame):
                 dividers.append(divider)
         return dividers
 
-        for expansion, name, colors in self.data["heroes"]["list"]:
-            print('.', end='', flush=True)
-            expansion = int(expansion)
-            colors    = [config_colors[c] for c in colors.split('+')]
-            div = HeroDivider(
-                title=name, width=width, height=height, top=top,
-                bg_top=config_colors[config["bg_top"]],
-                bg_bottom=config_colors[config["bg_bottom"]],
-                foreground=config_colors[config["foreground"]],
-                expansion=expansion, colors=colors)
-            dividers.append(div)
-        print()
-
-        return dividers
 
     def _get_dividers_iconized(self) -> list:
         log.info("Loading iconized dividers")
