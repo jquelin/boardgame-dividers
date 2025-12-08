@@ -1,39 +1,39 @@
 expansion,hero name,colors
-0,Assassin,vert+violet
-0,Aventurier,vert+rouge
-0,Barbare,rouge+violet
-0,Bardesse,bleu+vert
-0,Brigand,violet+vert
-0,Briseur de hordes,vert+violet
-0,Chamane,jaune+vert
-0,Champion des illuminés,jaune+violet
-0,Chevalier,violet+rouge
-0,Erudit,bleu+rouge
-0,Guérisseur,jaune+bleu
-0,Luminastra,jaune+incolore
-0,Magicien,bleu+rouge
-0,Pyromancien,bleu+jaune
-0,Scelleur,jaune+rouge
-1,Chasseur de l'ordre,bleu+vert
-1,Eclaireur,vert+rouge
-1,Forgeur,violet+rouge
-1,Illusioniste,bleu+jaune
-1,Paladin,jaune+violet
-1,Prodige de l'ordre,bleu+violet
-2,Elu divin,jaune+violet
-2,Guerrière Sylvom,violet+jaune
-2,Imprégnée d'Ilhus,jaune+rouge
-2,Mage du sang,bleu+rouge
-2,Roublarde,vert+jaune
-2,Usurpatrice,bleu+incolore
-3,L'Exilée,rouge+vert
-3,Mage renégat,bleu+violet
-4,Boln l'Oculus,vert+violet
-4,"Kelmain, l'ours de la Fierté",rouge+violet
-4,Nève l'ange noir,jaune+vert
-4,Theily,jaune+rouge
-6,Artificière,bleu+vert
-6,L'étranger,vert+vert
-8,Jumeaux imprégnés d'Ilhus,jaune+violet
-8,Mage du temps,bleu+violet
-8,Maîtresse des éléments,vert+violet+rouge+bleu
+00,Assassin,vert+violet
+00,Aventurier,vert+rouge
+00,Barbare,rouge+violet
+00,Bardesse,bleu+vert
+00,Brigand,violet+vert
+00,Briseur de hordes,vert+violet
+00,Chamane,jaune+vert
+00,Champion des illuminés,jaune+violet
+00,Chevalier,violet+rouge
+00,Erudit,bleu+rouge
+00,Guérisseur,jaune+bleu
+00,Luminastra,jaune+incolore
+00,Magicien,bleu+rouge
+00,Pyromancien,bleu+jaune
+00,Scelleur,jaune+rouge
+01,Chasseur de l'ordre,bleu+vert
+01,Eclaireur,vert+rouge
+01,Forgeur,violet+rouge
+01,Illusioniste,bleu+jaune
+01,Paladin,jaune+violet
+01,Prodige de l'ordre,bleu+violet
+02,Elu divin,jaune+violet
+02,Guerrière Sylvom,violet+jaune
+02,Imprégnée d'Ilhus,jaune+rouge
+02,Mage du sang,bleu+rouge
+02,Roublarde,vert+jaune
+02,Usurpatrice,bleu+incolore
+03,L'Exilée,rouge+vert
+03,Mage renégat,bleu+violet
+04,Boln l'Oculus,vert+violet
+04,"Kelmain, l'ours de la Fierté",rouge+violet
+04,Nève l'ange noir,jaune+vert
+04,Theily,jaune+rouge
+06,Artificière,bleu+vert
+06,L'étranger,vert+vert
+08,Jumeaux imprégnés d'Ilhus,jaune+violet
+08,Mage du temps,bleu+violet
+08,Maîtresse des éléments,vert+violet+rouge+bleu

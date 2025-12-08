@@ -140,7 +140,7 @@ class ExpansionDivider(Divider):
         # load image and get its size
         directory = config.directory
         icondir   = directory / "icons"
-        path      = icondir / f"exp{self.expansion}.png"
+        path      = icondir / f"expansion-{self.expansion}.png"
         reader = ImageReader(path)
         iw, ih = reader.getSize()  # (width, height) in pixels
 
@@ -179,7 +179,7 @@ class HeroDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         super().__init__(row[1], config)
         self.section   = 'heroes'
-        self.expansion = int(row[0])
+        self.expansion = row[0]
         self.name      = row[1]
         self.colors    = [c.strip() for c in row[2].split('+')]
         log.debug(f"Creating hero divider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
