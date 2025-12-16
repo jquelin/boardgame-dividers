@@ -23,19 +23,14 @@ class Config:
         log.info('Loading configuration')
         log.debug(f'Game configuration file: {file}')
 
-        # store board game base directory
-        self.directory = file.parent
-
-        # Locate default configuration
-        module_name = self.__module__.rsplit('.', 1)[0]
-        default = Path(resources.files(module_name).joinpath('default.ini'))
-        log.debug(f'Default configuration file: {default}')
-
         # Read configuration
-        log.debug('Reading configuration files')
         config = configparser.ConfigParser()
-        config.read([default, file])
+        config.read(file)
         self.config = config
+
+        # Store important paths
+        self.bgdir   = file.parent
+        self.basedir = self.bgdir.parent.parent
 
         # Extract important information
         self._parse_dimensions()
@@ -89,19 +84,34 @@ class Config:
         return colors.HexColor(color)
 
 
-    def get(self, section: str, subsection: str, key: str) -> str:
+    def get(self, *args):
         """Get a configuration value.
 
         Args:
-            section: the configuration section
-            subsection: the configuration subsection
-            key:     the configuration key
+            section    : the configuration section
+            subsection : the configuration subsection (optional)
+            key        : the configuration key
         Returns:
             the configuration value as a string
         """
-        try:
+        # parse arguments
+        if len(args) == 2:
+            where, key = args
+        elif len(args) == 3:
+            section, subsection, key = args
             where = f'{section}.{subsection}'
-            return self.config[where][key]
-        except KeyError:
-            where = f'default.{subsection}'
-            return self.config[where][key]
+        else:
+            raise ValueError('Invalid number of arguments for get()')
+
+        try:
+            value = self.config[where][key]
+        except KeyError as e:
+            log.error(f'Configuration key not found: [{where}] / {key}')
+            raise e
+
+        # if value starts with an integer, return as float
+        if value[0].isdigit():
+            log.debug(f'Configuration: [{where}] {key}={value} (float)')
+            return float(value)
+        log.debug(f'Configuration: [{where}] {key}={value} (string)')
+        return value

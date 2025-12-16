@@ -138,8 +138,7 @@ class ExpansionDivider(Divider):
         config    = self.config
 
         # load image and get its size
-        directory = config.directory
-        icondir   = directory / "icons"
+        icondir   = self.config.bgdir / "icons"
         path      = icondir / f"expansion-{self.expansion}.png"
         reader = ImageReader(path)
         iw, ih = reader.getSize()  # (width, height) in pixels
@@ -262,9 +261,8 @@ class IconizedDivider(Divider):
         config    = self.config
 
         # load image and get its size
-        directory = config.directory
-        icondir   = directory / "icons"
-        path      = icondir / f"{self.icon}.png"
+        icondir   = self.bgdir / "icons"
+        path      = icondir / f"{icon}.png"
         reader = ImageReader(path)
         iw, ih = reader.getSize()  # (width, height) in pixels
 
