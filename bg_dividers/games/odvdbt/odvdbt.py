@@ -23,7 +23,10 @@ from reportlab.lib.utils import ImageReader
 from bg_dividers.base import Boardgame, Divider
 from bg_dividers.logger import log
 
+
 class ODVDBT(Boardgame):
+    """Boardgame subclass for "Ordre de Veiel - Deck Building Tactique"."""
+
     short_name = "odvdbt"
     full_name = "Ordre de Veiel - Deck Building Tactique"
 
@@ -128,7 +131,8 @@ class ExpansionDivider(Divider):
     # -- Private methods
 
     def _draw_expansion_icon(self, c: canvas.Canvas, x: float, y: float):
-        """Draw the expansion icon at the top-left of the divider.
+        """Draw the expansion icon in the bottom of the divider,
+        semi-transparent.
 
         Args:
             c: the canvas to draw on
@@ -144,16 +148,25 @@ class ExpansionDivider(Divider):
         iw, ih = reader.getSize()  # (width, height) in pixels
 
         # compute scaled size
-        padding_x = config.get(self.section, 'expansion', 'padding_x') * mm
-        padding_y = config.get(self.section, 'expansion', 'padding_y') * mm
-        scale = (self.top - padding_y*2) / ih
+        padding_x = self.width * config.get(self.section, 'expansion', 'padding_x')
+        padding_y = self.height * config.get(self.section, 'expansion', 'padding_y')
+        scale_x = (self.width - padding_x*2) / iw
+        scale_y = (self.height - padding_y*2) / ih
+        scale   = min(scale_x, scale_y)
         iw_scaled = iw * scale
         ih_scaled = ih * scale
 
+        # center it in the bottom area
+        x = x + (self.width - iw_scaled) / 2
+        y = y + (self.height - ih_scaled) / 2
+
         # overlay image with transparency
-        x += padding_x
-        y += self.height + padding_y
+        transparency = 0.25
+        c.saveState()
+        c.setFillAlpha(transparency)
+        c.setStrokeAlpha(transparency)
         c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
+        c.restoreState()
 
 
 class BossDivider(ExpansionDivider):
