@@ -51,9 +51,17 @@ def main():
             bgname,
             help=f"Generate dividers for {bgname}",
         )
+        subparser.add_argument('-v', '--verbose', action='count', default=0,
+                                help='Increase verbosity level')
+        subparser.add_argument('-q', '--quiet', action='count', default=0,
+                                help='Decrease verbosity level')
 
     log.info('Parsing command-line arguments')
     args = parser.parse_args()
+    for _ in range(args.quiet):
+        log.decrease_verbosity()
+    for _ in range(args.verbose):
+        log.increase_verbosity()
     bg = boardgames[args.boardgame](args)
     bg.generate()
 
