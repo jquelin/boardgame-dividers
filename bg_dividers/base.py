@@ -68,6 +68,13 @@ class Divider:
     def __init__(self, config, title):
         self.title  = title
         self.config = config
+        # load the colors
+        bg_top     = config.get(self.section, 'bg_top')
+        bg_bottom  = config.get(self.section, 'bg_bottom')
+        foreground = config.get(self.section, 'foreground')
+        self.bg_top     = config.as_color(bg_top)
+        self.bg_bottom  = config.as_color(bg_bottom)
+        self.foreground = config.as_color(foreground)
 
     def __getattr__(self, name: str):
         return getattr(self.config, name)
@@ -83,15 +90,13 @@ class Divider:
         border = colors.black
 
         c.setLineWidth(1)
-        # First draw the divider rectangles
-        bg_bottom = config.get(self.section, 'colors', 'bg_bottom')
-        bg_bottom = config.as_color(bg_bottom)
-        c.setFillColor(bg_bottom)
+
+        # First draw the bottom rectangle
+        c.setFillColor(self.bg_bottom)
         c.rect(x, y, w, h, stroke=1, fill=1)
-        bg_top = getattr(self, 'bg_top',
-                         config.get(self.section, 'colors', 'bg_top'))
-        bg_top = config.as_color(bg_top)
-        c.setFillColor(bg_top)
+
+        # Then draw the top rectangle
+        c.setFillColor(self.bg_top)
         c.rect(x, y + h, w, t, stroke=1, fill=1)
 
         # Now draw the title text centered vertically in the top area
@@ -103,8 +108,5 @@ class Divider:
         text_height = ascent - descent
         baseline_y = (h + t/2) - text_height / 2
         c.setFont(font_name, font_size)
-        foreground = getattr(self, 'foreground',
-                             config.get(self.section, 'colors', 'foreground'))
-        foreground = config.as_color(foreground)
-        c.setFillColor(foreground)
+        c.setFillColor(self.foreground)
         c.drawCentredString(x + w/2, y + baseline_y, self.title)

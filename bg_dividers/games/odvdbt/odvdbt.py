@@ -247,12 +247,9 @@ class IconizedDivider(Divider):
         super().__init__(config, row[4])
         self.icon_left  = row[0]
         self.icon_right = row[1]
-        self.bg_top     = row[2]
-        self.foreground = row[3]
-        log.debug(
-            f"Creating iconized divider: {self.title} " \
-            +"({self.icon_left}/{self.icon_right}), " \
-            +"({self.bg_top}/{self.foreforeground})")
+        self.bg_top     = config.as_color(row[2])
+        self.foreground = config.as_color(row[3])
+        log.debug(f"Creating iconized divider: {self.title} ")
 
     # -- Public methods
 
