@@ -16,7 +16,9 @@ from pathlib import Path
 from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import getAscent, getDescent
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from bg_dividers.config import Config
@@ -33,12 +35,15 @@ class Boardgame:
         self.module    = self.__module__.rsplit('.', 1)[0]
         self.directory = Path(resources.files(self.module))
         self.basedir   = self.directory.parent.parent
-        log.debug(f'Boardgame directory: {self.directory}')
+        log.debug(f'Boardgame dir:  {self.directory}')
         log.debug(f'Base directory: {self.basedir}')
 
         # load configuration
         config_file = self.directory / 'config.ini'
         self.config = Config(config_file)
+
+        # load fonts
+        self._load_fonts()
 
 
     # -- Public methods
@@ -46,6 +51,17 @@ class Boardgame:
     def generate(self):
         """Generate the dividers for this boardgame."""
         raise NotImplementedError("Subclasses must implement the generate method.")
+
+    # -- Private methods
+
+    def _load_fonts(self):
+        """Load all fonts provided by the package."""
+        fonts_dir = self.basedir / 'fonts'
+        log.info('Loading fonts')
+        for font_file in fonts_dir.glob('*.ttf'):
+            font_name = font_file.stem
+            log.debug(f'Loading font: {font_name} from {font_file}')
+            pdfmetrics.registerFont(TTFont(font_name, str(font_file)))
 
 
 class Divider:
