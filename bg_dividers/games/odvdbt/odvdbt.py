@@ -144,8 +144,8 @@ class ExpansionDivider(Divider):
         iw, ih = reader.getSize()  # (width, height) in pixels
 
         # compute scaled size
-        padding_x = float(config.get(self.section, 'expansion', 'padding_x')) * mm
-        padding_y = float(config.get(self.section, 'expansion', 'padding_y')) * mm
+        padding_x = config.get(self.section, 'expansion', 'padding_x') * mm
+        padding_y = config.get(self.section, 'expansion', 'padding_y') * mm
         scale = (self.top - padding_y*2) / ih
         iw_scaled = iw * scale
         ih_scaled = ih * scale
@@ -212,10 +212,10 @@ class HeroDivider(ExpansionDivider):
         """
         # add circles for each hero color
         config    = self.config
-        padding_x = float(config.get('heroes', 'circles', 'padding_x')) * mm
-        padding_y = float(config.get('heroes', 'circles', 'padding_y')) * mm
-        radius    = float(config.get('heroes', 'circles', 'radius')) * mm
-        stroke    = float(config.get('heroes', 'circles', 'stroke')) * mm
+        padding_x = config.get('heroes', 'circles', 'padding_x') * mm
+        padding_y = config.get('heroes', 'circles', 'padding_y') * mm
+        radius    = config.get('heroes', 'circles', 'radius') * mm
+        stroke    = config.get('heroes', 'circles', 'stroke') * mm
         y         = y + self.height + self.top / 2
         x         = x + self.width - padding_x - radius
         c.setLineWidth(stroke)
@@ -267,8 +267,8 @@ class IconizedDivider(Divider):
         iw, ih = reader.getSize()  # (width, height) in pixels
 
         # compute scaled size
-        padding_x = float(config.get('iconized', 'icon', 'padding_x')) * mm
-        padding_y = float(config.get('iconized', 'icon', 'padding_y')) * mm
+        padding_x = config.get('iconized', 'icon', 'padding_x') * mm
+        padding_y = config.get('iconized', 'icon', 'padding_y') * mm
         scale = (self.top - padding_y*2) / ih
         iw_scaled = iw * scale
         ih_scaled = ih * scale
