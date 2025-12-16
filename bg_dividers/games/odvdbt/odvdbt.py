@@ -116,7 +116,6 @@ class ExpansionDivider(Divider):
         - section:   the configuration section
         - expansion: the expansion number
     """
-
     def draw(self, c: canvas.Canvas, x: float, y: float):
         """Draw the divider on the given canvas at the specified position.
 
@@ -174,16 +173,16 @@ class ExpansionDivider(Divider):
 
 class BossDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
-        super().__init__(row[1], config)
         self.section   = 'bosses'
+        super().__init__(config, row[1])
         self.expansion = row[0]
         log.debug(f"Creating boss divider: {self.title} (expansion {self.expansion})")
 
 
 class ColorizedDivider(Divider):
     def __init__(self, config, row: list[str]):
-        super().__init__(row[2], config)
         self.section    = 'colorized'
+        super().__init__(config, row[2])
         self.bg_top     = row[0]
         self.foreground = row[1]
         log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
@@ -192,8 +191,8 @@ class ColorizedDivider(Divider):
 
 class HeroDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
-        super().__init__(row[1], config)
         self.section   = 'heroes'
+        super().__init__(config, row[1])
         self.expansion = row[0]
         self.name      = row[1]
         self.colors    = [c.strip() for c in row[2].split('+')]
@@ -244,11 +243,16 @@ class HeroDivider(ExpansionDivider):
 
 class IconizedDivider(Divider):
     def __init__(self, config, row: list[str]):
-        super().__init__(row[2], config)
-        self.section   = 'iconized'
-        self.icon      = row[0]
-        self.bg_top    = row[1]
-        log.debug(f"Creating iconized divider: {self.title} ({self.icon}, {self.bg_top})")
+        self.section    = 'iconized'
+        super().__init__(config, row[4])
+        self.icon_left  = row[0]
+        self.icon_right = row[1]
+        self.bg_top     = row[2]
+        self.foreground = row[3]
+        log.debug(
+            f"Creating iconized divider: {self.title} " \
+            +"({self.icon_left}/{self.icon_right}), " \
+            +"({self.bg_top}/{self.foreforeground})")
 
     # -- Public methods
 

@@ -65,12 +65,14 @@ class Boardgame:
 
 
 class Divider:
-    def __init__(self, title, config):
+    def __init__(self, config, title):
         self.title  = title
         self.config = config
 
     def __getattr__(self, name: str):
         return getattr(self.config, name)
+
+    # -- Public methods
 
     def draw(self, c: canvas.Canvas, x: float, y: float):
         config = self.config
