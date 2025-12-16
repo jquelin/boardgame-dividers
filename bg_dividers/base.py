@@ -27,28 +27,21 @@ class Boardgame:
 
     def __init__(self, args):
         log.info(f'Initializing boardgame base class: {self.short_name}')
-        self.args     = args
-        # reading configuration
-        config_file = self.get_path('config.ini')
+        self.args = args
+
+        # fetch module and directory
+        self.module    = self.__module__.rsplit('.', 1)[0]
+        self.directory = Path(resources.files(self.module))
+        self.basedir   = self.directory.parent.parent
+        log.debug(f'Boardgame directory: {self.directory}')
+        log.debug(f'Base directory: {self.basedir}')
+
+        # load configuration
+        config_file = self.directory / 'config.ini'
         self.config = Config(config_file)
 
 
     # -- Public methods
-
-    def get_path(self, filename: str) -> Path:
-        """Given a filename, return a Path object pointing to it inside the
-        boardgame directory
-
-        Args:
-            filename: the name of the filename to find
-        Returns:
-            a Path object with the full path to the file
-        """
-        # Figure out the subclass’s package name, e.g. "bg_dividers.games.dominion"
-        module_name = self.__module__.rsplit('.', 1)[0]
-        # Locate the filename within that package.
-        return Path(resources.files(module_name).joinpath(filename))
-
 
     def generate(self):
         """Generate the dividers for this boardgame."""

@@ -94,7 +94,7 @@ class ODVDBT(Boardgame):
         log.info(f"Loading dividers from {filename}")
 
         config   = self.config
-        csv_path = self.get_path(filename)
+        csv_path = self.directory / filename
 
         dividers = []
         with open(csv_path) as csvfile:
