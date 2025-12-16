@@ -93,8 +93,9 @@ class Divider:
         c.rect(x, y + h, w, t, stroke=1, fill=1)
 
         # Now draw the title text centered vertically in the top area
-        font_name = "Helvetica"
-        font_size = 14
+        font_name = self.config.get('font', 'name')
+        font_size = self.config.get('font', 'size')
+
         ascent  = getAscent(font_name)  * font_size / 1000.0
         descent = getDescent(font_name) * font_size / 1000.0
         text_height = ascent - descent
