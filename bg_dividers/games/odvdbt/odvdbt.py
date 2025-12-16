@@ -147,9 +147,12 @@ class ExpansionDivider(Divider):
         reader = ImageReader(path)
         iw, ih = reader.getSize()  # (width, height) in pixels
 
+        # padding is a fraction of the divider size
+        padding = config.get('expansion', 'padding')
+        padding_x = self.width * padding
+        padding_y = self.height * padding
+
         # compute scaled size
-        padding_x = self.width * config.get(self.section, 'expansion', 'padding_x')
-        padding_y = self.height * config.get(self.section, 'expansion', 'padding_y')
         scale_x = (self.width - padding_x*2) / iw
         scale_y = (self.height - padding_y*2) / ih
         scale   = min(scale_x, scale_y)
@@ -161,10 +164,10 @@ class ExpansionDivider(Divider):
         y = y + (self.height - ih_scaled) / 2
 
         # overlay image with transparency
-        transparency = 0.25
+        alpha = config.get('expansion', 'alpha')
         c.saveState()
-        c.setFillAlpha(transparency)
-        c.setStrokeAlpha(transparency)
+        c.setFillAlpha(alpha)
+        c.setStrokeAlpha(alpha)
         c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
         c.restoreState()
 
