@@ -76,7 +76,6 @@ class ODVDBT(Boardgame):
         log.info("Loading dividers list")
         dividers = []
         dividers.extend(self._load_csv('heroes.csv', HeroDivider))
-        dividers.extend(self._load_csv('iconized.csv', IconizedDivider))
         dividers.extend(self._load_csv('colorized.csv', ColorizedDivider))
         dividers.extend(self._load_csv('bosses.csv', BossDivider))
         return dividers
@@ -110,7 +109,8 @@ class ODVDBT(Boardgame):
 
 
 class ExpansionDivider(Divider):
-    """A divider with the expansion icon at the top-left.
+    """A divider with the expansion icon drawn semi-transparently in the bottom
+    part.
 
     The following attributes need to be set by subclasses:
         - section:   the configuration section
@@ -183,8 +183,8 @@ class ColorizedDivider(Divider):
     def __init__(self, config, row: list[str]):
         self.section    = 'colorized'
         super().__init__(config, row[2])
-        self.bg_top     = row[0]
-        self.foreground = row[1]
+        self.bg_top     = config.as_color(row[0])
+        self.foreground = config.as_color(row[1])
         log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
 
 
