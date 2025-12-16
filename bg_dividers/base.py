@@ -13,9 +13,11 @@
 from importlib import resources
 import json
 from pathlib import Path
+import re
 from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib import colors
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import getAscent, getDescent
 from reportlab.pdfbase.ttfonts import TTFont
@@ -65,6 +67,10 @@ class Boardgame:
 
 
 class Divider:
+    """Class representing a divider."""
+
+    # -- Constructor
+
     def __init__(self, config, title):
         self.title  = title
         self.config = config
@@ -76,8 +82,13 @@ class Divider:
         self.bg_bottom  = config.as_color(bg_bottom)
         self.foreground = config.as_color(foreground)
 
+
+    # -- Magic methods
+
     def __getattr__(self, name: str):
+        """Delegate attribute access to the underlying config."""
         return getattr(self.config, name)
+
 
     # -- Public methods
 
@@ -89,6 +100,7 @@ class Divider:
             x: the x coordinate of the bottom-left corner
             y: the y coordinate of the bottom-left corner
         """
+        log.debug(f'Drawing divider {self}')
         self._draw_frames(c, x, y)
         self._draw_title(c, x, y)
 
@@ -103,6 +115,7 @@ class Divider:
             x: the x coordinate of the bottom-left corner
             y: the y coordinate of the bottom-left corner
         """
+        log.debug('Drawing divider frames')
         config = self.config
         w = config.width
         h = config.height
@@ -120,6 +133,7 @@ class Divider:
         c.setFillColor(self.bg_top)
         c.rect(x, y + h, w, t, stroke=1, fill=1)
 
+
     def _draw_title(self, c: canvas.Canvas, x: float, y: float):
         """Draw the divider title.
 
@@ -128,19 +142,95 @@ class Divider:
             x: the x coordinate of the bottom-left corner
             y: the y coordinate of the bottom-left corner
         """
+        log.debug('Drawing divider title')
+
+        # split string in chunk separated by curly braces
+        chunks = re.split(r'(\{.*?\})', self.title)
+        # remove empty chunks
+        chunks = [chunk for chunk in chunks if chunk.strip()]
+
+        # draw chunks one by one
+        used = 0
+        for chunk in chunks:
+            if chunk[0] == '{' and chunk[-1] == '}':
+                icon = chunk[1:-1]
+                dx = self._draw_title_icon(c, x, y, used, icon)
+                used += dx
+
+            else:
+                dx = self._draw_title_text(c, x, y, used, chunk)
+                used += dx
+
+
+    def _draw_title_icon(self, c: canvas.Canvas, x: float, y: float,
+                         dx: float, icon: str) -> float:
+        """Draw an icon on the divider title.
+
+        Args:
+            c: the ReportLab canvas
+            x: the x coordinate of the bottom-left corner
+            y: the y coordinate of the bottom-left corner
+            dx: the width already used by previous elements
+            icon: the icon name
+        Returns:
+            the width used by the icon (including padding)
+        """
+        log.debug(f'Drawing icon: "{icon}"')
+
+        # Load icon image
+        path = self.bgdir / "icons" / f"{icon}.png"
+        reader = ImageReader(path)
+        iw, ih = reader.getSize()  # (width, height) in pixels
+
+        # Compute scaled size. Given the height of the top section, we scale
+        # only according to height, and compute the width accordingly.
+        padx = self.config.get('icons', 'padding_x') * mm
+        pady = self.config.get('icons', 'padding_y') * mm
+        scale = (self.top - pady*2) / ih
+        iw_scaled = iw * scale
+        ih_scaled = ih * scale
+
+        # overlay image with transparency
+        x += dx + padx
+        y += self.height + pady
+        c.drawImage(path, x, y, width=iw_scaled, height=ih_scaled, mask="auto")
+
+        # return width used
+        return iw_scaled + padx*2
+
+
+    def _draw_title_text(self, c: canvas.Canvas, x: float, y: float,
+                         dx: float, text: str) -> float:
+        """Draw some text on the divider title.
+
+        Args:
+            c: the ReportLab canvas
+            x: the x coordinate of the bottom-left corner
+            y: the y coordinate of the bottom-left corner
+            dx: the width already used by previous elements
+            text: the text to draw
+        Returns:
+            the width used by the text
+        """
+        log.debug(f'Drawing text: "{text}"')
+
+        # Extract dimensions
         config = self.config
         w = config.width
         h = config.height
         t = config.top
 
-        # Now draw the title text centered vertically in the top area
+        # Load font and compute text height
         font_name = self.config.get('font', 'name')
         font_size = self.config.get('font', 'size')
-
         ascent  = getAscent(font_name)  * font_size / 1000.0
         descent = getDescent(font_name) * font_size / 1000.0
         text_height = ascent - descent
         baseline_y = (h + t/2) - text_height / 2
         c.setFont(font_name, font_size)
         c.setFillColor(self.foreground)
-        c.drawCentredString(x + w/2, y + baseline_y, self.title)
+        c.drawString(x + dx, y + baseline_y, text)
+
+        # return width used
+        text_width = pdfmetrics.stringWidth(text, font_name, font_size)
+        return text_width

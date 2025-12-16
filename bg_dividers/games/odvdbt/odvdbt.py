@@ -188,7 +188,6 @@ class ColorizedDivider(Divider):
         log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
 
 
-
 class HeroDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         self.section   = 'heroes'
@@ -240,6 +239,7 @@ class HeroDivider(ExpansionDivider):
             c.setFillColor(color)
             c.circle(x, y, radius, stroke=1, fill=1)
             x -= radius * 2 + padding_y
+
 
 class IconizedDivider(Divider):
     def __init__(self, config, row: list[str]):
