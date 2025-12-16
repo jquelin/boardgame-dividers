@@ -82,13 +82,34 @@ class Divider:
     # -- Public methods
 
     def draw(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the divider frames.
+
+        Args:
+            c: the ReportLab canvas
+            x: the x coordinate of the bottom-left corner
+            y: the y coordinate of the bottom-left corner
+        """
+        self._draw_frames(c, x, y)
+        self._draw_title(c, x, y)
+
+
+    # -- Private methods
+
+    def _draw_frames(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the divider frames.
+
+        Args:
+            c: the ReportLab canvas
+            x: the x coordinate of the bottom-left corner
+            y: the y coordinate of the bottom-left corner
+        """
         config = self.config
         w = config.width
         h = config.height
         t = config.top
 
+        # initialize stroke
         border = colors.black
-
         c.setLineWidth(1)
 
         # First draw the bottom rectangle
@@ -98,6 +119,19 @@ class Divider:
         # Then draw the top rectangle
         c.setFillColor(self.bg_top)
         c.rect(x, y + h, w, t, stroke=1, fill=1)
+
+    def _draw_title(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the divider title.
+
+        Args:
+            c: the ReportLab canvas
+            x: the x coordinate of the bottom-left corner
+            y: the y coordinate of the bottom-left corner
+        """
+        config = self.config
+        w = config.width
+        h = config.height
+        t = config.top
 
         # Now draw the title text centered vertically in the top area
         font_name = self.config.get('font', 'name')
