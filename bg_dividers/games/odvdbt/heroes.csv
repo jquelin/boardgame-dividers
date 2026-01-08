@@ -1,39 +1,39 @@
-expansion,hero name,colors
-00,Assassin,vert+violet
-00,Aventurier,vert+rouge
-00,Barbare,rouge+violet
-00,Bardesse,bleu+vert
-00,Brigand,violet+vert
-00,Briseur de hordes,vert+violet
-00,Chamane,jaune+vert
-00,Champion des illuminés,jaune+violet
-00,Chevalier,violet+rouge
-00,Erudit,bleu+rouge
-00,Guérisseur,jaune+bleu
-00,Luminastra,jaune+incolore
-00,Magicien,bleu+rouge
-00,Pyromancien,bleu+jaune
-00,Scelleur,jaune+rouge
-01,Chasseur de l'ordre,bleu+vert
-01,Eclaireur,vert+rouge
-01,Forgeur,violet+rouge
-01,Illusioniste,bleu+jaune
-01,Paladin,jaune+violet
-01,Prodige de l'ordre,bleu+violet
-02,Elu divin,jaune+violet
-02,Guerrière Sylvom,violet+jaune
-02,Imprégnée d'Ilhus,jaune+rouge
-02,Mage du sang,bleu+rouge
-02,Roublarde,vert+jaune
-02,Usurpatrice,bleu+incolore
-03,L'Exilée,rouge+vert
-03,Mage renégat,bleu+violet
-04,Boln l'Oculus,vert+violet
-04,"Kelmain, l'ours de la Fierté",rouge+violet
-04,Nève l'ange noir,jaune+vert
-04,Theily,jaune+rouge
-06,Artificière,bleu+vert
-06,L'étranger,vert+vert
-08,Jumeaux imprégnés d'Ilhus,jaune+violet
-08,Mage du temps,bleu+violet
-08,Maîtresse des éléments,vert+violet+rouge+bleu
+expansion,hero name,colors,difficulty,range,attack,defense,support,control
+00,Assassin,vert+violet,2,melee,"Un source dégâts monocible avec une tendance à jouer des dizaines de cartes par tour."
+00,Aventurier,vert+rouge,2,ranged,"Un support et dégâts monocible à distance incroyable. Une forte adaptabilité."
+00,Barbare,rouge+violet,1,melee,"Le bourrin par excellence avec un potentiel de dégâts monocible incroyable."
+00,Bardesse,bleu+vert,1,ranged,"Un support polyvalent, elle brille plus à 4-5 joueurs qu'à 2-3."
+00,Brigand,violet+vert,2,melee,"Un support incroyable et un invocateur surprenant."
+00,Briseur de hordes,vert+violet,2,melee,"Mobile, force de frappe, défenseur et contrôle du champ de bataille, c'est le package complet du corps à corps."
+00,Chamane,jaune+vert,2,ranged,"Un des meilleurs combo soigneur / dégâts du jeu."
+00,Champion des illuminés,jaune+violet,3,melee,"Un dégâts monocible avec une capacité incroyable à récupérer de la valeur lorsqu'il défausse des cartes. Rien ne se perd, tout se transforme."
+00,Chevalier,violet+rouge,1,melee,"Meilleur défenseur du jeu. Bien joué, il sera le pilier sur lequel se repose votre équipe."
+00,Érudit,bleu+rouge,2,ranged,"Source de dégâts à distance mais surtout un support incroyable pour ses alliés."
+00,Guérisseur,jaune+bleu,1,ranged,"Le soigneur par excellence. Peut réssuciter ses alliés."
+00,Luminastra,jaune+incolore,3,ranged,"Avec une bonne connaissance du jeu, un monstre au potentiel infini."
+00,Magicien,bleu+rouge,1,ranged,"Grosse source de dégâts avec une tendance à se protéger sans aide."
+00,Pyromancien,bleu+jaune,1,ranged,"Gros dégât à distance et très bonne survivabilité."
+00,Scelleur,jaune+rouge,3,ranged,"Contrôle des ennemis, dégâts de zone et possibilité de rejouer des tours."
+01,Chasseur de l'ordre,bleu+vert,3,melee,"Un support défensif qui donnera des perspectives nouvelles aux alliés."
+01,Eclaireur,vert+rouge,2,ranged,"Du soin, des dégâts et de l'entravement d'ennemis, un héros efficace et complet."
+01,Forgeur,violet+rouge,3,melee,"Bien qu'il puisse devenir un bourrin, il brille dans sa capacité à décupler les dégâts des alliés."
+01,Illusioniste,bleu+jaune,2,ranged,"Un mage utilisant ses deux positions pour ne jamais prendre de risque ou rater ses cibles."
+01,Paladin,jaune+violet,1,melee,"Un très bon défenseur et support. Peut réssuciter ses alliés."
+01,Prodige de l'ordre,bleu+violet,3,ranged,"Permet de build pendant la partie et contrôle les ennemis."
+02,Elu divin,jaune+violet,3,melee,"Un très bon défenseur et support avec une survivabilité affolante."
+02,Guerrière Sylvom,violet+jaune,3,melee,"Un tank efficace et une capacité incroyable à se sacrifier pour ses alliés."
+02,Imprégnée d'Ilhus,jaune+rouge,2,ranged,"Améliore les dégâts des alliés et téléporte des ennemis, un bon support à tendance offensive."
+02,Mage du sang,bleu+rouge,2,ranged,"Un bon mage de bataille avec une forte capacité à protéger ses alliés tout en frappant les ennemis."
+02,Roublarde,vert+jaune,3,melee,"Complète, elle saura briller même sans une connaissance approfondie du jeu."
+02,Usurpatrice,bleu+incolore,3,ranged,"Polyvalence est le mot d'ordre. Si vous prêtez attention aux jeux des alliés, vous pouvez faire exploser le jeu en plein vol."
+03,L'Exilée,rouge+vert,3,melee,"Autosuffisant, il brille plus à 2-3 joueurs qu'à 4-5."
+03,Mage renégat,bleu+violet,2,ranged,"Le personnage parfait pour jouer à fond avec la corruption."
+04,Boln l'Oculus,vert+violet,1,ranged,"Gros dégâts à distance voir très grande distance."
+04,"Kelmain, l'ours de la Fierté",rouge+violet,3,melee,"Un bourrin CAC à la puissance affolante si vous regroupez les ennemis."
+04,Nève l'ange noir,jaune+vert,3,ranged,"Soin, contrôle et pioche. Un package complet."
+04,Theily,jaune+rouge,2,ranged,"Moteur de pioche et source de dégâts, un package détonant."
+06,Artificière,bleu+vert,3,ranged,"Un support polyvalent qui brillera en recouvrant le plateau d'explosifs en tout genre."
+06,L'étranger,vert+vert,3,ranged,"Bon dégâts à distance. Joue à contre-temps, corrige les erreurs, évite les suprises."
+08,Jumeaux imprégnés d'Ilhus,jaune+violet,3,melee,"Duo au possibilités improbables mais attention à leur fragilité."
+08,Mage du temps,bleu+violet,3,ranged,"Un support tourné vers la défense à la temporalité décalé. Un potentiel incroyable."
+08,Maîtresse des éléments,vert+violet+rouge+bleu,3,ranged,"Son adaptabilité est sans aucun doute son meilleur point fort."

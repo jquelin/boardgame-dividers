@@ -175,8 +175,10 @@ class ExpansionDivider(Divider):
 class BossDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         self.section   = 'bosses'
-        super().__init__(config, row[1])
-        self.expansion = row[0]
+        expansion, name = row
+        title = "{crown} Boss – " + name
+        super().__init__(config, title)
+        self.expansion = expansion
         log.debug(f"Creating boss divider: {self.title} (expansion {self.expansion})")
 
 
@@ -192,10 +194,16 @@ class ColorizedDivider(Divider):
 class HeroDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         self.section   = 'heroes'
-        super().__init__(config, row[1])
-        self.expansion = row[0]
-        self.name      = row[1]
-        self.colors    = [c.strip() for c in row[2].split('+')]
+        # unpack row
+        expansion, name, colors, difficulty, range, description  = row
+
+        # initialize base class
+        title = '{shield-' + difficulty + '}' + "Héros – " + name
+        super().__init__(config, title)
+
+        self.expansion = expansion
+        self.name      = name
+        self.colors    = [c.strip() for c in colors.split('+')]
         log.debug(f"Creating hero divider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
 
 
