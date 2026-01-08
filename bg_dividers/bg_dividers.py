@@ -43,7 +43,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Generate printable dividers for boardgame components."
     )
-    subparsers = parser.add_subparsers(dest="boardgame")
+    subparsers = parser.add_subparsers(dest="boardgame", required=True)
 
     boardgames = discover_boardgames()
     for bgname, cls in boardgames.items():
