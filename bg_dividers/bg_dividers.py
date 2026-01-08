@@ -10,6 +10,7 @@
 # General Public License for more details.
 #
 
+import argcomplete
 import argparse
 import importlib
 import inspect
@@ -108,6 +109,7 @@ def main():
                                 help='Decrease verbosity level')
 
     log.info('Parsing command-line arguments')
+    argcomplete.autocomplete(parser)
     args = parser.parse_args()
     for _ in range(args.quiet):
         log.decrease_verbosity()
