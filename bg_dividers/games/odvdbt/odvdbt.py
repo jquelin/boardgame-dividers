@@ -28,7 +28,8 @@ class ODVDBT(Boardgame):
     """Boardgame subclass for "Ordre de Veiel - Deck Building Tactique"."""
 
     short_name = "odvdbt"
-    full_name = "Ordre de Veiel - Deck Building Tactique"
+    aliases    = ["ordre-de-veiel", "veiel"]
+    full_name  = "Ordre de Veiel - Deck Building Tactique"
 
     def generate(self):
         log.info(f"Generating dividers for: {self.full_name}")

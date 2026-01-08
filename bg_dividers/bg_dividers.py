@@ -14,6 +14,7 @@ import argparse
 import importlib
 import inspect
 import pkgutil
+import sys
 
 from bg_dividers import games
 from bg_dividers.base import Boardgame
@@ -37,6 +38,46 @@ def discover_boardgames():
     return boardgames
 
 
+def resolve_subcommand_abbreviation(argv, commands):
+    """Expand abbreviated subcommand names.
+
+    :param argv: sys.argv
+    :param commands: dict[str, list[str]] mapping canonical name → aliases
+    """
+    if len(argv) < 2:
+        return argv
+    subcmd = argv[1]
+
+    # If the subcommand is already canonical, nothing to do
+    if subcmd in commands:
+        return argv
+
+    # Build flat list of all names → canonical name
+    name_to_canonical = {}
+    for canonical, names in commands.items():
+        for name in [canonical, *names]:
+            name_to_canonical[name] = canonical
+
+    # Find all matches
+    matches = [
+        canonical
+        for name, canonical in name_to_canonical.items()
+        if name.startswith(subcmd)
+    ]
+    matches = sorted(set(matches))
+
+    if len(matches) == 1:
+        argv[1] = matches[0]
+    elif len(matches) > 1:
+        raise SystemExit(
+            f"Ambiguous subcommand '{subcmd}': could match {', '.join(matches)}"
+        )
+    else:
+        raise SystemExit(f"Unknown subcommand '{subcmd}'")
+
+    return argv
+
+
 def main():
     """Main entry point for the boardgame dividers generator."""
 
@@ -46,10 +87,20 @@ def main():
     subparsers = parser.add_subparsers(dest="boardgame", required=True)
 
     boardgames = discover_boardgames()
+    commands = {
+        bgname: getattr(cls, 'aliases', [])
+        for bgname, cls in boardgames.items()
+    }
+    sys.argv = resolve_subcommand_abbreviation(sys.argv, commands)
+
     for bgname, cls in boardgames.items():
+        # Define aliases for each boardgame
+        aliases = getattr(cls, 'aliases', [])
+
         subparser = subparsers.add_parser(
             bgname,
             help=f"Generate dividers for {bgname}",
+            aliases=aliases,
         )
         subparser.add_argument('-v', '--verbose', action='count', default=0,
                                 help='Increase verbosity level')
