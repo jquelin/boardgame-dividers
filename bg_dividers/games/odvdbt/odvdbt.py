@@ -284,6 +284,7 @@ class HeroDivider(ExpansionDivider):
         styles = getSampleStyleSheet()
         style  = styles["Normal"]
         style.textColor = config.as_color('grey_medium')
+        style.alignment = 4  # justified
         text   = self.description
         p      = Paragraph(text, style)
 
