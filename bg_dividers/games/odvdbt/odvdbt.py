@@ -17,9 +17,12 @@ from reportlab.graphics import renderPDF
 from reportlab.graphics.shapes import Circle, Drawing, Image
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.pdfmetrics import getAscent, getDescent, stringWidth
+from reportlab.platypus import Paragraph
+
 
 from bg_dividers.base import Boardgame, Divider
 from bg_dividers.logger import log
@@ -238,6 +241,7 @@ class HeroDivider(ExpansionDivider):
         super().draw(c, x, y)
         self._draw_hero_circles(c, x, y)
         self._draw_hero_stats(c, x, y)
+        self._draw_hero_description(c, x, y)
 
 
     # -- Private methods
@@ -267,6 +271,33 @@ class HeroDivider(ExpansionDivider):
             c.circle(x, y, radius, stroke=1, fill=1)
             x -= radius * 2 + padding_y
 
+    def _draw_hero_description(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the hero description as a paragraph at the bottom of the divider.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
+        config = self.config
+
+        styles = getSampleStyleSheet()
+        style  = styles["Normal"]
+        style.textColor = config.as_color('grey_medium')
+        text   = self.description
+        p      = Paragraph(text, style)
+
+        width  = config.get('heroes', 'description', 'width') * mm
+        height = config.get('heroes', 'description', 'height') * mm
+        p.wrapOn(c, width, height)
+
+        padx = config.get('heroes', 'description', 'padding_x') * mm
+        pady = config.get('heroes', 'description', 'padding_y') * mm
+        pos_x = x + padx
+        pos_y = y + self.height - pady - p.height
+        p.drawOn(c, x=pos_x, y=pos_y)
+
+
     def _draw_hero_stats(self, c: canvas.Canvas, x: float, y: float):
         """Draw the hero stats (attack, defense, support, control)
         as icons with numbers below the title.
@@ -287,13 +318,11 @@ class HeroDivider(ExpansionDivider):
         w_stars = stringWidth(STAR_FULL*5, font_name, font_size)
         star_size = stringWidth(STAR_FULL, font_name, font_size)
 
-        width = config.get('dimensions', 'width') * mm
-        height = config.get('dimensions', 'height') * mm
         pad_x = config.get('heroes', 'stats', 'padding_x') * mm
         pad_y = config.get('heroes', 'stats', 'padding_y') * mm
-        x_stars = x + width - pad_x - w_stars
+        x_stars = x + self.width - pad_x - w_stars
         x_label = x_stars - w_label
-        y_pos = y + height - pad_y
+        y_pos = y + self.height - pad_y
 
         c.setFont(font_name, font_size)
         c.setFillColor(colors.black)
