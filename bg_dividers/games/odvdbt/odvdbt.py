@@ -279,7 +279,7 @@ class HeroDivider(ExpansionDivider):
         config = self.config
 
         font_name = self.config.get('font', 'name')
-        font_size = self.config.get('font', 'size') - 4 # slightly smaller font
+        font_size = self.config.get('heroes', 'stats', 'font_size')
         ascent  = getAscent(font_name)  * font_size / 1000.0
         descent = getDescent(font_name) * font_size / 1000.0
         text_height = ascent - descent
@@ -289,8 +289,8 @@ class HeroDivider(ExpansionDivider):
 
         width = config.get('dimensions', 'width') * mm
         height = config.get('dimensions', 'height') * mm
-        pad_x = config.get('heroes', 'pad_stat_x') * mm
-        pad_y = config.get('heroes', 'pad_stat_y') * mm
+        pad_x = config.get('heroes', 'stats', 'padding_x') * mm
+        pad_y = config.get('heroes', 'stats', 'padding_y') * mm
         x_stars = x + width - pad_x - w_stars
         x_label = x_stars - w_label
         y_pos = y + height - pad_y
