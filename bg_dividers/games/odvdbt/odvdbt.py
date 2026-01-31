@@ -19,10 +19,18 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase.pdfmetrics import getAscent, getDescent, stringWidth
 
 from bg_dividers.base import Boardgame, Divider
 from bg_dividers.logger import log
 
+
+# -- Constants
+STAR_FULL  = "\u2605"
+STAR_EMPTY = "\u2606"
+
+
+# -- Classes
 
 class ODVDBT(Boardgame):
     """Boardgame subclass for "Ordre de Veiel - Deck Building Tactique"."""
@@ -195,8 +203,8 @@ class HeroDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         self.section   = 'heroes'
         # unpack row
-        (expansion, name, colors, difficulty, range, attack, defense, support,
-         control, description  ) = row
+        (expansion, name, colors, difficulty, c_range, attack, defense, support,
+         control, description) = row
 
         # initialize base class
         title = '{shield-' + difficulty + '}' + "Héros – " + name
@@ -206,6 +214,15 @@ class HeroDivider(ExpansionDivider):
         self.name      = name
         self.colors    = [c.strip() for c in colors.split('+')]
         log.debug(f"Creating hero divider: {self.name} (expansion={self.expansion}, {'+'.join(self.colors)})")
+
+        self.stats = {
+            'attaque': int(attack),
+            'défense': int(defense),
+            'soutien': int(support),
+            'contrôle': int(control),
+        }
+        self.range       = c_range
+        self.description = description
 
 
     # -- Public methods
@@ -220,10 +237,10 @@ class HeroDivider(ExpansionDivider):
         """
         super().draw(c, x, y)
         self._draw_hero_circles(c, x, y)
+        self._draw_hero_stats(c, x, y)
 
 
     # -- Private methods
-
 
     def _draw_hero_circles(self, c: canvas.Canvas, x: float, y: float):
         """Draw colored circles representing the hero colors at the top-right
@@ -249,4 +266,66 @@ class HeroDivider(ExpansionDivider):
             c.setFillColor(color)
             c.circle(x, y, radius, stroke=1, fill=1)
             x -= radius * 2 + padding_y
+
+    def _draw_hero_stats(self, c: canvas.Canvas, x: float, y: float):
+        """Draw the hero stats (attack, defense, support, control)
+        as icons with numbers below the title.
+
+        Args:
+            c: the canvas to draw on
+            x: the bottom-left x coordinate of the divider
+            y: the bottom-left y coordinate of the divider
+        """
+        config = self.config
+
+        font_name = self.config.get('font', 'name')
+        font_size = self.config.get('font', 'size') - 4 # slightly smaller font
+        ascent  = getAscent(font_name)  * font_size / 1000.0
+        descent = getDescent(font_name) * font_size / 1000.0
+        text_height = ascent - descent
+        w_label = max([stringWidth(l, font_name, font_size) for l in self.stats.keys()])
+        w_stars = stringWidth(STAR_FULL*5, font_name, font_size)
+        star_size = stringWidth(STAR_FULL, font_name, font_size)
+
+        width = config.get('dimensions', 'width') * mm
+        height = config.get('dimensions', 'height') * mm
+        pad_x = config.get('heroes', 'pad_stat_x') * mm
+        pad_y = config.get('heroes', 'pad_stat_y') * mm
+        x_stars = x + width - pad_x - w_stars
+        x_label = x_stars - w_label
+        y_pos = y + height - pad_y
+
+        c.setFont(font_name, font_size)
+        c.setFillColor(colors.black)
+        for label, note in self.stats.items():
+            # draw label
+            c.drawString(x_label, y_pos, label)
+
+            # draw stars
+            full = int(note/2)
+            half = 1 if note % 2 else 0
+            empty = 5 - full - half
+            x = x_stars
+            for _ in range(full):
+                c.drawString(x, y_pos, STAR_FULL)
+                x += star_size
+            if half:
+                # since half star \u2BEA is not widely supported, we draw a
+                # full star and overlay half of it with a white rectangle
+                c.drawString(x, y_pos,STAR_FULL)
+                c.setFillColor(colors.white)
+                c.rect(x + star_size * 0.5,
+                    y_pos + descent,
+                    star_size * 0.5,
+                    text_height,
+                    fill=1,
+                    stroke=0
+                )
+                c.setFillColor(colors.black)
+                x += star_size
+            for _ in range(empty):
+                c.drawString(x, y_pos, STAR_EMPTY)
+                x += star_size
+
+            y_pos -= text_height + 2  # add small vertical spacing
 
