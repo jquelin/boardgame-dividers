@@ -322,6 +322,7 @@ class HeroDivider(ExpansionDivider):
                     stroke=0
                 )
                 c.setFillColor(colors.black)
+                c.drawString(x, y_pos, STAR_EMPTY)
                 x += star_size
             for _ in range(empty):
                 c.drawString(x, y_pos, STAR_EMPTY)
