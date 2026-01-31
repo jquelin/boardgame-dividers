@@ -195,7 +195,8 @@ class HeroDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         self.section   = 'heroes'
         # unpack row
-        expansion, name, colors, difficulty, range, description  = row
+        (expansion, name, colors, difficulty, range, attack, defense, support,
+         control, description  ) = row
 
         # initialize base class
         title = '{shield-' + difficulty + '}' + "Héros – " + name
