@@ -297,6 +297,24 @@ class HeroDivider(ExpansionDivider):
 
         c.setFont(font_name, font_size)
         c.setFillColor(colors.black)
+
+        # draw range
+        c.drawString(x_label, y_pos, 'portée')
+        icon = 'swords' if self.range == 'melee' else 'bow'
+        icondir = self.config.bgdir / "icons"
+        path    = icondir / f"{icon}.png"
+        reader = ImageReader(path)
+        iw, ih = reader.getSize()  # (width, height) in pixels
+        # compute scaled size
+        scale = text_height / ih
+        iw_scaled = iw * scale
+        ih_scaled = ih * scale
+        c.drawImage(path, x_stars, y_pos, width=iw_scaled, height=ih_scaled, mask="auto")
+
+
+        y_pos -= text_height + 2
+
+
         for label, note in self.stats.items():
             # draw label
             c.drawString(x_label, y_pos, label)
