@@ -1,5 +1,5 @@
 expansion,hero name,colors,difficulty,range,attack,defense,support,control,description
-00,Assassin,vert+violet,2,melee,9,6,4,1,"Un source dégâts monocible avec une tendance à jouer des dizaines de cartes par tour."
+00,Assassin,vert+violet,2,melee,9,6,4,1,"Une source de dégâts monocible avec une tendance à jouer des dizaines de cartes par tour."
 00,Aventurier,vert+rouge,2,ranged,6,5,7,3,"Un support et dégâts monocible à distance incroyable. Une forte adaptabilité."
 00,Barbare,rouge+violet,1,melee,8,3,5,3,"Le bourrin par excellence avec un potentiel de dégâts monocible incroyable."
 00,Bardesse,bleu+vert,1,ranged,4,5,9,1,"Un support polyvalent, elle brille plus à 4-5 joueurs qu'à 2-3."
@@ -35,5 +35,5 @@ expansion,hero name,colors,difficulty,range,attack,defense,support,control,descr
 06,Artificière,bleu+vert,3,ranged,3,4,9,7,"Un support polyvalent qui brillera en recouvrant le plateau d'explosifs en tout genre."
 06,L'étranger,vert+vert,3,ranged,9,2,4,3,"Bon dégâts à distance. Joue à contre-temps, corrige les erreurs, évite les suprises."
 08,Jumeaux imprégnés d'Ilhus,jaune+violet,3,melee,7,3,4,6,"Duo au possibilités improbables mais attention à leur fragilité."
-08,Mage du temps,bleu+violet,3,ranged,2,6,10,3,"Un support tourné vers la défense à la temporalité décalé. Un potentiel incroyable."
+08,Mage du temps,bleu+violet,3,ranged,2,6,10,3,"Un support tourné vers la défense à la temporalité décalée. Un potentiel incroyable."
 08,Maîtresse des éléments,vert+violet+rouge+bleu,3,ranged,4,3,10,9,"Son adaptabilité est sans aucun doute son meilleur point fort."

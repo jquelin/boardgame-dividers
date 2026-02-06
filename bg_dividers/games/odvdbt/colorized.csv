@@ -24,29 +24,32 @@ violet,black,{trophy}Récompense – violet
 #5A0A5A,#ECD0FF,{skull}Ennemi – Basique
 #5A0A5A,#ECD0FF,{skull}Ennemi – Intermédiaire
 #5A0A5A,#ECD0FF,{skull}Ennemi – Puissant
-#5A0A5A,#ECD0FF,{skull}Ennemi – Boss du culte
 #556B2F,#FFF8DC,{swords}Champ de bataille
+#800000,#FFE6D9,{spiral}État
+#800000,#FFE6D9,{spiral}État – Saignement
 #C8B4A5,#1F1A14,{compass}Plateau – Arbre
 #C8B4A5,#1F1A14,{compass}Plateau – Caravane
-#C8B4A5,#1F1A14,{compass}Plateau – Carte de decks
 #C8B4A5,#1F1A14,{compass}Plateau – Clef
 #C8B4A5,#1F1A14,{compass}Plateau – Coffre
 #C8B4A5,#1F1A14,{compass}Plateau – Divers
 #C8B4A5,#1F1A14,{compass}Plateau – Eau
-#C8B4A5,#1F1A14,{compass}Plateau – Ennemi
+#C8B4A5,#1F1A14,{compass}Plateau – Ennemis
 #C8B4A5,#1F1A14,{compass}Plateau – Levier
 #C8B4A5,#1F1A14,{compass}Plateau – Mécanisme
 #C8B4A5,#1F1A14,{compass}Plateau – Mur
+#C8B4A5,#1F1A14,{compass}Plateau – Mur autre
+#C8B4A5,#1F1A14,{compass}Plateau – Mur fissuré
 #C8B4A5,#1F1A14,{compass}Plateau – Mur piégé
+#C8B4A5,#1F1A14,{compass}Plateau – Nourriture
+#C8B4A5,#1F1A14,{compass}Plateau – Personnage
 #C8B4A5,#1F1A14,{compass}Plateau – Pièce d'or d'Oïkos
 #C8B4A5,#1F1A14,{compass}Plateau – Piège
 #C8B4A5,#1F1A14,{compass}Plateau – Plaque
 #C8B4A5,#1F1A14,{compass}Plateau – Porte
+#C8B4A5,#1F1A14,{compass}Plateau – Rune
 #C8B4A5,#1F1A14,{compass}Plateau – Taverne
 #C8B4A5,#1F1A14,{compass}Plateau – Torche
 #1A2A4F,#FFD700,{sparkles}Spécial
-#800000,#FFE6D9,{spiral}État
-#800000,#FFE6D9,{spiral}État – Saignement
 #316070,#F2EAD3,{diamond}Essence de corruption
 #B8D1FF,#1F2B45,{scroll}Deck de base – Absorption
 #B8D1FF,#1F2B45,{scroll}Deck de base – Assaut tournoyant
