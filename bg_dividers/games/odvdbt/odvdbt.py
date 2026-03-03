@@ -10,13 +10,11 @@
 # General Public License for more details.
 #
 
-import csv
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.graphics import renderPDF
 from reportlab.graphics.shapes import Circle, Drawing, Image
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
@@ -50,36 +48,9 @@ class ODVDBT(Boardgame):
         """
         log.info("Loading dividers list")
         dividers = []
-        dividers.extend(self._load_csv('heroes.csv', HeroDivider))
-        dividers.extend(self._load_csv('colorized.csv', ColorizedDivider))
-        dividers.extend(self._load_csv('bosses.csv', BossDivider))
-        return dividers
-
-
-    # -- Private methods
-
-    def _load_csv(self, filename: str, cls) -> list[Divider]:
-        """Load dividers from a CSV file.
-
-        Args:
-            filename: the name of the CSV file
-            cls:      the Divider subclass to instantiate
-        Returns:
-            a list of Divider instances
-        """
-
-        log.info(f"Loading dividers from {filename}")
-
-        config   = self.config
-        csv_path = self.directory / filename
-
-        dividers = []
-        with open(csv_path) as csvfile:
-            reader = csv.reader(csvfile)
-            next(reader)
-            for row in reader:
-                divider = cls(config, row)
-                dividers.append(divider)
+        dividers.extend(self.load_csv('heroes.csv', HeroDivider))
+        dividers.extend(self.load_csv('colorized.csv', ColorizedDivider))
+        dividers.extend(self.load_csv('bosses.csv', BossDivider))
         return dividers
 
 

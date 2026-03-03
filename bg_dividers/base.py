@@ -10,8 +10,8 @@
 # General Public License for more details.
 #
 
+import csv
 from importlib import resources
-import json
 from pathlib import Path
 import re
 from reportlab.graphics.shapes import Drawing, Rect, String
@@ -24,8 +24,10 @@ from reportlab.pdfbase.pdfmetrics import getAscent, getDescent
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+
 from bg_dividers.config import Config
 from bg_dividers.logger import log
+
 
 class Boardgame:
     """Base class for all boardgames."""
@@ -100,6 +102,31 @@ class Boardgame:
         c.showPage()  # end current page
         c.save()      # write the PDF to disk
         log.info(f"✅ PDF saved to {filename}")
+
+
+    def load_csv(self, filename: str, cls) -> list:
+        """Load dividers from a CSV file.
+
+        Args:
+            filename: the name of the CSV file (relative to the bg directory)
+            cls:      the Divider subclass to instantiate
+        Returns:
+            a list of Divider instances
+        """
+
+        log.info(f"Loading dividers from {filename}")
+
+        config   = self.config
+        csv_path = self.directory / filename
+
+        dividers = []
+        with open(csv_path) as csvfile:
+            reader = csv.reader(csvfile)
+            next(reader)
+            for row in reader:
+                divider = cls(config, row)
+                dividers.append(divider)
+        return dividers
 
 
     # -- Private methods
