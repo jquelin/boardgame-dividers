@@ -61,12 +61,18 @@ class Boardgame:
         margin_x = config.margin_x
         margin_y = config.margin_y
 
+        # determine page size
         wanted_size = self.config.get('layout', 'size')
         try:
             page_size = getattr(pagesizes, wanted_size)
         except AttributeError:
             log.error(f"Unsupported page size: {wanted_size}")
             raise ValueError(f"Unsupported page size: {wanted_size}")
+
+        # apply orientation if needed
+        wanted_orientation = self.config.get('layout', 'orientation')
+        if wanted_orientation == 'landscape':
+            page_size = pagesizes.landscape(page_size)
 
         c = canvas.Canvas(filename, pagesize=page_size)
         page_width, page_height = page_size
