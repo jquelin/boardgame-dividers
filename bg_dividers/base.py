@@ -67,7 +67,15 @@ class Boardgame:
 
 
 class Divider:
-    """Class representing a divider."""
+    """Class representing a divider.
+
+    The `config.ini` file should have a section matching `self.section`. It
+    also relies on the following keys in that section:
+        - bg_top: the background color of the top section
+        - bg_bottom: the background color of the bottom section
+        - foreground: the color of the title text and icons
+
+    """
 
     # -- Constructor
 
@@ -150,7 +158,11 @@ class Divider:
         chunks = [chunk for chunk in chunks if chunk.strip()]
 
         # draw chunks one by one
-        used = 0
+        try:
+            used = self.get(self.section, 'padx') * mm
+        except Exception as e:
+            log.error(e)
+            used = 0
         for chunk in chunks:
             if chunk[0] == '{' and chunk[-1] == '}':
                 icon = chunk[1:-1]
