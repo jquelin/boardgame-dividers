@@ -1,6 +1,6 @@
 [project]
 name        = "boardgame-dividers"
-version     = "0.1.0"
+version     = "1.0.0"
 description = "Program to generate PDF dividers for boardgames"
 readme      = "README.md"
 authors     = [
