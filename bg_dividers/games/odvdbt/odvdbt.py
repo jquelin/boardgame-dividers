@@ -121,7 +121,7 @@ class BossDivider(ExpansionDivider):
     def __init__(self, config, row: list[str]):
         self.section   = 'bosses'
         expansion, name = row
-        title = "{crown} Boss – " + name
+        title = "{icon:crown} Boss – " + name
         super().__init__(config, title)
         self.expansion = expansion
         log.debug(f"Creating boss divider: {self.title} (expansion {self.expansion})")
@@ -144,7 +144,7 @@ class HeroDivider(ExpansionDivider):
          control, description) = row
 
         # initialize base class
-        title = '{shield-' + difficulty + '}' + "Héros – " + name
+        title = '{icon:shield-' + difficulty + '}' + "Héros – " + name
         super().__init__(config, title)
 
         self.expansion = expansion

@@ -54,7 +54,8 @@ class DVGDivider(Divider):
         alias, text = row
         self.section = alias
         prefix = config.get(alias, 'prefix')
-        title = prefix + ' – ' + text
+        # the title is built from the prefix and the text, with some padding
+        title = '{padx:2}' + prefix + ' – ' + text
         super().__init__(config, title)
         log.debug(f"Creating colorized divider: {self.title} ({self.bg_top} / {self.foreground})")
 

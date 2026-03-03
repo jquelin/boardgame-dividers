@@ -1,66 +1,66 @@
 background,color,title
-bleu,black,{gear}Equipement – bleu
-incolore,black,{gear}Equipement – incolore
-jaune,black,{gear}Equipement – jaune
-#6B4F3F,black,{gear}Equipement – profané
-rouge,black,{gear}Equipement – rouge
-vert,black,{gear}Equipement – vert
-violet,black,{gear}Equipement – violet
-bleu,black,{star}Héros Novice – bleu
-incolore,black,{star}Héros Novice – incolore
-jaune,black,{star}Héros Novice – jaune
-rouge,black,{star}Héros Novice – rouge
-vert,black,{star}Héros Novice – vert
-violet,black,{star}Héros Novice – violet
-bleu,black,{trophy}Récompense – bleu
-incolore,black,{trophy}Récompense – incolore
-jaune,black,{trophy}Récompense – jaune
-rouge,black,{trophy}Récompense – rouge
-vert,black,{trophy}Récompense – vert
-violet,black,{trophy}Récompense – violet
-#3F3241,#CBC5B9,{web}Affliction – Niveau 1
-#3F3241,#CBC5B9,{web}Affliction – Niveau 2
-#3F3241,#CBC5B9,{web}Affliction – Niveau 3
-#5A0A5A,#ECD0FF,{skull}Ennemi – Basique
-#5A0A5A,#ECD0FF,{skull}Ennemi – Intermédiaire
-#5A0A5A,#ECD0FF,{skull}Ennemi – Puissant
-#556B2F,#FFF8DC,{swords}Champ de bataille
-#800000,#FFE6D9,{spiral}État
-#800000,#FFE6D9,{spiral}État – Saignement
-#C8B4A5,#1F1A14,{compass}Plateau – Arbre
-#C8B4A5,#1F1A14,{compass}Plateau – Caravane
-#C8B4A5,#1F1A14,{compass}Plateau – Clef
-#C8B4A5,#1F1A14,{compass}Plateau – Coffre
-#C8B4A5,#1F1A14,{compass}Plateau – Divers
-#C8B4A5,#1F1A14,{compass}Plateau – Eau
-#C8B4A5,#1F1A14,{compass}Plateau – Ennemis
-#C8B4A5,#1F1A14,{compass}Plateau – Levier
-#C8B4A5,#1F1A14,{compass}Plateau – Mécanisme
-#C8B4A5,#1F1A14,{compass}Plateau – Mur
-#C8B4A5,#1F1A14,{compass}Plateau – Mur autre
-#C8B4A5,#1F1A14,{compass}Plateau – Mur fissuré
-#C8B4A5,#1F1A14,{compass}Plateau – Mur piégé
-#C8B4A5,#1F1A14,{compass}Plateau – Nourriture
-#C8B4A5,#1F1A14,{compass}Plateau – Personnage
-#C8B4A5,#1F1A14,{compass}Plateau – Pièce d'or d'Oïkos
-#C8B4A5,#1F1A14,{compass}Plateau – Piège
-#C8B4A5,#1F1A14,{compass}Plateau – Plaque
-#C8B4A5,#1F1A14,{compass}Plateau – Porte
-#C8B4A5,#1F1A14,{compass}Plateau – Rune
-#C8B4A5,#1F1A14,{compass}Plateau – Taverne
-#C8B4A5,#1F1A14,{compass}Plateau – Torche
-#1A2A4F,#FFD700,{sparkles}Spécial
-#316070,#F2EAD3,{diamond}Essence de corruption
-#B8D1FF,#1F2B45,{scroll}Deck de base – Absorption
-#B8D1FF,#1F2B45,{scroll}Deck de base – Assaut tournoyant
-#B8D1FF,#1F2B45,{scroll}Deck de base – Course
-#B8D1FF,#1F2B45,{scroll}Deck de base – Course viciée
-#B8D1FF,#1F2B45,{scroll}Deck de base – Frappe
-#B8D1FF,#1F2B45,{scroll}Deck de base – Parade
-#B8D1FF,#1F2B45,{scroll}Deck de base – Perforation astrale
-#B8D1FF,#1F2B45,{scroll}Deck de base – Premiers secours
-#B8D1FF,#1F2B45,{scroll}Deck de base – Soin mineur
-#B8D1FF,#1F2B45,{scroll}Deck de base – Soin obscur
-#B8D1FF,#1F2B45,{scroll}Deck de base – Tir
-#B8D1FF,#1F2B45,{scroll}Deck de base – Transfusion accablante
-#B8D1FF,#1F2B45,{scroll}Aides de jeu & règles
+bleu,black,{icon:gear}Equipement – bleu
+incolore,black,{icon:gear}Equipement – incolore
+jaune,black,{icon:gear}Equipement – jaune
+#6B4F3F,black,{icon:gear}Equipement – profané
+rouge,black,{icon:gear}Equipement – rouge
+vert,black,{icon:gear}Equipement – vert
+violet,black,{icon:gear}Equipement – violet
+bleu,black,{icon:star}Héros Novice – bleu
+incolore,black,{icon:star}Héros Novice – incolore
+jaune,black,{icon:star}Héros Novice – jaune
+rouge,black,{icon:star}Héros Novice – rouge
+vert,black,{icon:star}Héros Novice – vert
+violet,black,{icon:star}Héros Novice – violet
+bleu,black,{icon:trophy}Récompense – bleu
+incolore,black,{icon:trophy}Récompense – incolore
+jaune,black,{icon:trophy}Récompense – jaune
+rouge,black,{icon:trophy}Récompense – rouge
+vert,black,{icon:trophy}Récompense – vert
+violet,black,{icon:trophy}Récompense – violet
+#3F3241,#CBC5B9,{icon:web}Affliction – Niveau 1
+#3F3241,#CBC5B9,{icon:web}Affliction – Niveau 2
+#3F3241,#CBC5B9,{icon:web}Affliction – Niveau 3
+#5A0A5A,#ECD0FF,{icon:skull}Ennemi – Basique
+#5A0A5A,#ECD0FF,{icon:skull}Ennemi – Intermédiaire
+#5A0A5A,#ECD0FF,{icon:skull}Ennemi – Puissant
+#556B2F,#FFF8DC,{icon:swords}Champ de bataille
+#800000,#FFE6D9,{icon:spiral}État
+#800000,#FFE6D9,{icon:spiral}État – Saignement
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Arbre
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Caravane
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Clef
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Coffre
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Divers
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Eau
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Ennemis
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Levier
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Mécanisme
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Mur
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Mur autre
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Mur fissuré
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Mur piégé
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Nourriture
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Personnage
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Pièce d'or d'Oïkos
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Piège
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Plaque
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Porte
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Rune
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Taverne
+#C8B4A5,#1F1A14,{icon:compass}Plateau – Torche
+#1A2A4F,#FFD700,{icon:sparkles}Spécial
+#316070,#F2EAD3,{icon:diamond}Essence de corruption
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Absorption
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Assaut tournoyant
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Course
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Course viciée
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Frappe
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Parade
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Perforation astrale
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Premiers secours
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Soin mineur
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Soin obscur
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Tir
+#B8D1FF,#1F2B45,{icon:scroll}Deck de base – Transfusion accablante
+#B8D1FF,#1F2B45,{icon:scroll}Aides de jeu & règles

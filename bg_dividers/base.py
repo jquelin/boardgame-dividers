@@ -233,18 +233,26 @@ class Divider:
         chunks = [chunk for chunk in chunks if chunk.strip()]
 
         # draw chunks one by one
-        try:
-            used = self.get(self.section, 'padx') * mm
-        except Exception as e:
-            log.error(e)
-            used = 0
+        used = 0
         for chunk in chunks:
+            # check if chunk is a command (enclosed in curly braces)
+            # supported commands are:
+            # - {padx:val} to add horizontal padding of val mm
+            # - {icon:icon_name} to add an icon (from the icons directory)
             if chunk[0] == '{' and chunk[-1] == '}':
-                icon = chunk[1:-1]
-                dx = self._draw_title_icon(c, x, y, used, icon)
-                used += dx
+                inside = chunk[1:-1]
+                cmd, arg = re.split(r':', inside)
+                if cmd == 'padx':
+                    used += float(arg) * mm
+                elif cmd == 'icon':
+                    icon = arg.strip()
+                    dx = self._draw_title_icon(c, x, y, used, icon)
+                    used += dx
+                else:
+                    log.warning(f'Unknown command in title: {cmd}')
 
             else:
+                # just a regular text chunk, draw it and update the used width
                 dx = self._draw_title_text(c, x, y, used, chunk)
                 used += dx
 
