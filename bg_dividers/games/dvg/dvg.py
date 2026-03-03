@@ -16,7 +16,6 @@ from reportlab.pdfgen import canvas
 from reportlab.graphics import renderPDF
 from reportlab.graphics.shapes import Circle, Drawing, Image
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import A3, A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
@@ -36,51 +35,6 @@ class DVGLeader(Boardgame):
 
     short_name = "dvg"
     full_name  = "DVG Leader"
-
-    def generate(self):
-        log.info(f"Generating dividers for: {self.full_name}")
-
-        filename = "out.pdf"
-
-        config = self.config
-        margin_x = config.margin_x
-        margin_y = config.margin_y
-
-        wanted_size = self.config.get('layout', 'size')
-        if wanted_size == 'A3':
-            page_size = A3
-        elif wanted_size == 'A4':
-            page_size = A4
-        else:
-            log.error(f"Unsupported page size: {wanted_size}")
-            raise ValueError(f"Unsupported page size: {wanted_size}")
-
-        c = canvas.Canvas(filename, pagesize=page_size)
-        page_width, page_height = page_size
-
-        config = self.config
-        nb_rows = int((page_height - 2*margin_y) / config.height)
-        nb_cols = int((page_width  - 2*margin_x) / config.width)
-        log.debug(f"Fitting {nb_cols} x {nb_rows} dividers per page")
-
-        current_x = margin_x
-        current_y = page_height - margin_y
-        for divider in self.get_dividers():
-            bottom_y = current_y - divider.height - divider.top
-            divider.draw(c, current_x, bottom_y)
-
-            current_x += divider.width
-            if current_x + divider.width > page_width - margin_x:
-                current_x = margin_x
-                current_y -= divider.height + divider.top
-
-            if current_y - divider.height < margin_y:
-                current_x = margin_x
-                current_y = page_height - margin_y
-                c.showPage()
-        c.showPage()  # end current page
-        c.save()      # write the PDF to disk
-        log.info(f"✅ PDF saved to {filename}")
 
 
     def get_dividers(self) -> list[Divider]:

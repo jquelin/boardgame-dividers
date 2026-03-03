@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 from reportlab.graphics.shapes import Drawing, Rect, String
 from reportlab.lib import colors
+from reportlab.lib import pagesizes
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
@@ -52,7 +53,48 @@ class Boardgame:
 
     def generate(self):
         """Generate the dividers for this boardgame."""
-        raise NotImplementedError("Subclasses must implement the generate method.")
+        log.info(f"Generating dividers for: {self.full_name}")
+
+        filename = "out.pdf"
+
+        config = self.config
+        margin_x = config.margin_x
+        margin_y = config.margin_y
+
+        wanted_size = self.config.get('layout', 'size')
+        try:
+            page_size = getattr(pagesizes, wanted_size)
+        except AttributeError:
+            log.error(f"Unsupported page size: {wanted_size}")
+            raise ValueError(f"Unsupported page size: {wanted_size}")
+
+        c = canvas.Canvas(filename, pagesize=page_size)
+        page_width, page_height = page_size
+
+        config = self.config
+        nb_rows = int((page_height - 2*margin_y) / config.height)
+        nb_cols = int((page_width  - 2*margin_x) / config.width)
+        log.debug(f"Fitting {nb_cols} x {nb_rows} dividers per page")
+
+        current_x = margin_x
+        current_y = page_height - margin_y
+        for divider in self.get_dividers():
+            bottom_y = current_y - divider.height - divider.top
+            divider.draw(c, current_x, bottom_y)
+
+            current_x += divider.width
+            if current_x + divider.width > page_width - margin_x:
+                current_x = margin_x
+                current_y -= divider.height + divider.top
+
+            if current_y - divider.height < margin_y:
+                current_x = margin_x
+                current_y = page_height - margin_y
+                c.showPage()
+        c.showPage()  # end current page
+        c.save()      # write the PDF to disk
+        log.info(f"✅ PDF saved to {filename}")
+
 
     # -- Private methods
 

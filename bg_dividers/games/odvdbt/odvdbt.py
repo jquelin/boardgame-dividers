@@ -42,43 +42,6 @@ class ODVDBT(Boardgame):
     aliases    = ["ordre-de-veiel", "veiel"]
     full_name  = "Ordre de Veiel - Deck Building Tactique"
 
-    def generate(self):
-        log.info(f"Generating dividers for: {self.full_name}")
-
-        filename = "out.pdf"
-
-        config = self.config
-        margin_x = config.margin_x
-        margin_y = config.margin_y
-
-        c = canvas.Canvas(filename, pagesize=A4)
-        page_width, page_height = A4
-
-        config = self.config
-        nb_rows = int((page_height - 2*margin_y) / config.height)
-        nb_cols = int((page_width  - 2*margin_x) / config.width)
-        log.debug(f"Fitting {nb_cols} x {nb_rows} dividers per page")
-
-        current_x = margin_x
-        current_y = page_height - margin_y
-        for divider in self.get_dividers():
-            bottom_y = current_y - divider.height - divider.top
-            divider.draw(c, current_x, bottom_y)
-
-            current_x += divider.width
-            if current_x + divider.width > page_width - margin_x:
-                current_x = margin_x
-                current_y -= divider.height + divider.top
-
-            if current_y - divider.height < margin_y:
-                current_x = margin_x
-                current_y = page_height - margin_y
-                c.showPage()
-        c.showPage()  # end current page
-        c.save()      # write the PDF to disk
-        log.info(f"✅ PDF saved to {filename}")
-
-
     def get_dividers(self) -> list[Divider]:
         """Load the list of dividers for this boardgame.
 
